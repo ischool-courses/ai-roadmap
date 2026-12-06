@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72.28 115.72">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #06acff;
+      }
+
+      .cls-1, .cls-2 {
+        stroke-width: 4.58px;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        fill: none;
+        stroke-linecap: round;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-2 {
+        stroke: #056fec;
+      }
+
+      .cls-3 {
+        stroke: #a1c6db;
+        stroke-width: 2px;
+      }
+
+      .cls-4 {
+        fill: #a1c6db;
+      }
+
+      .cls-4, .cls-5, .cls-6, .cls-7 {
+        stroke-width: 0px;
+      }
+
+      .cls-5 {
+        fill: #06acff;
+      }
+
+      .cls-6 {
+        fill: #056fec;
+      }
+
+      .cls-7 {
+        fill: #ffb500;
+      }
+    </style>
+  </defs>
+  <g id="Layer_2-2" data-name="Layer 2">
+    <g id="Responsive-design_copy_2" data-name="Responsive-design copy 2">
+      <g>
+        <rect class="cls-5" x="6.44" y="0" width="65.84" height="115.72" rx="13.98" ry="13.98"/>
+        <path class="cls-6" d="m58.3,3.16H20.43c-5.98,0-10.82,4.85-10.82,10.82v87.75c0,5.98,4.85,10.82,10.82,10.82h37.88c5.98,0,10.82-4.85,10.82-10.82V13.98c0-5.98-4.85-10.82-10.82-10.82Z"/>
+        <path class="cls-4" d="m36.66,99.03h5.41c1.49,0,2.71,1.21,2.71,2.71h0c0,1.49-1.21,2.71-2.71,2.71h-5.41c-1.49,0-2.71-1.21-2.71-2.71h0c0-1.49,1.21-2.71,2.71-2.71Z"/>
+        <rect class="cls-5" x="17.72" y="16.79" width="43" height="36.55" rx="5.9" ry="5.9"/>
+        <line class="cls-1" x1="20.99" y1="71.58" x2="58.11" y2="71.58"/>
+        <line class="cls-1" x1="20.99" y1="80.05" x2="58.11" y2="80.05"/>
+        <line class="cls-1" x1="20.99" y1="63.1" x2="58.11" y2="63.1"/>
+        <line class="cls-3" x1="35.78" y1="7.79" x2="41.65" y2="7.79"/>
+        <line class="cls-1" x1="20.99" y1="88.53" x2="58.11" y2="88.53"/>
+        <circle class="cls-4" cx="45.45" cy="7.79" r="1.05"/>
+      </g>
+    </g>
+    <g>
+      <path class="cls-7" d="m.61,31.17l3.33-1.28,1.47-3.25c.35-.78,1.46-.74,1.77.05l1.28,3.33,3.25,1.47c.78.35.74,1.46-.05,1.77l-3.33,1.28-1.47,3.25c-.35.78-1.46.74-1.77-.05l-1.28-3.33-3.25-1.47c-.78-.35-.74-1.46.05-1.77Z"/>
+      <path class="cls-7" d="m65.58,93.2l1.76-.68.78-1.72c.19-.41.77-.39.93.03l.68,1.76,1.72.78c.41.19.39.77-.03.93l-1.76.68-.78,1.72c-.19.41-.77.39-.93-.03l-.68-1.76-1.72-.78c-.41-.19-.39-.77.03-.93Z"/>
+    </g>
+    <line class="cls-2" x1="58.11" y1="17.79" x2="19.44" y2="51.61"/>
+    <line class="cls-2" x1="19.44" y1="17.79" x2="58.11" y2="51.61"/>
+  </g>
+</svg>

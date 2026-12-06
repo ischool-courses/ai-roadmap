@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iSchool AI Roadmap</title>
+<style>
+/* VOICE: confident, youthful, iSchool — a course catalogue that feels like a launch.
+   IDEA: a roadmap — a brand swoosh path that runs from idea to finished product/film.
+   PICTURE: iSchool library illustrations travelling along a dotted route on a blue field.
+   COLOUR and TYPE: Blue 60 / Orange 30 / Yellow 10 on white & Ice; Somar Rounded (EN + AR).
+   LAYOUT: blue header + hero band, light sections, paired cards, level tabs on course pages. */
+@font-face{font-family:"Somar Rounded";font-weight:400;src:url(assets/SomarRounded-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Somar Rounded";font-weight:500;src:url(assets/SomarRounded-Medium.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Somar Rounded";font-weight:600;src:url(assets/SomarRounded-SemiBold.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Somar Rounded";font-weight:700;src:url(assets/SomarRounded-Bold.ttf) format("truetype");font-display:swap}
+:root{color-scheme:light dark;--blue:#056FEC;--deep:#043FAD;--sky:#05ACFF;--orange:#FF7F1C;--yellow:#FFD700;--navy:#1F2A55;
+--bg:light-dark(#FFFFFF,#0E1838);--alt:light-dark(#F7FAFF,#131F45);--card:light-dark(#FFFFFF,#1A2752);--ink:light-dark(#1F2A55,#EEF4FF);--mute:light-dark(#597587,#A9BDD6);--line:light-dark(#E6EDF1,#2A3A6B);--chip:light-dark(#EAF3FF,#22336A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Somar Rounded","Tajawal",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}p{margin:0}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.alt{background:var(--alt)}
+.lbl{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--blue);background:var(--chip);padding:6px 14px;border-radius:999px}
+.sh{max-width:720px;margin-bottom:36px;display:grid;gap:14px;justify-items:start}.sh p{color:var(--mute);font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid transparent;font-size:15px;font-weight:500;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.b-blue{background:var(--blue);color:#fff}.b-blue:hover{background:var(--deep)}
+.b-orange{background:var(--orange);color:#fff}.b-orange:hover{background:#E66A0A}
+.b-ghost{border-color:rgba(255,255,255,.7);color:#fff;background:transparent}.b-ghost:hover{background:rgba(255,255,255,.12)}
+.b-line{border-color:var(--blue);color:var(--blue);background:transparent}.b-line:hover{background:var(--chip)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px;background:var(--chip);color:var(--ink);white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+[dir=rtl] .arr{transform:scaleX(-1)}
+[dir=rtl] .hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.25}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.12)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);max-width:none}
+.top .logo img{height:34px;display:block}
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav button{background:none;border:0;color:#fff;font-weight:500;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px}
+.nav button:hover{background:rgba(255,255,255,.14)}
+.nav .lang{background:#fff;color:var(--blue);font-weight:600}
+.nav .lang:hover{background:var(--yellow);color:var(--navy)}
+@media(max-width:520px){.nav .hide-s{display:none}.top .logo img{height:28px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home" aria-label="iSchool home"><img src="assets/iSchool_Logo_W.svg" alt="iSchool"></a>
+  <nav class="nav">
+    <button class="hide-s" data-go="courses" id="navCourses">Courses</button>
+    <button class="lang" id="langBtn" aria-label="Switch language">عربي</button>
+  </nav>
+</div></header>
+
+<main id="app" aria-live="polite"></main>
+
+<style>
+.foot{background:var(--deep);color:#fff;padding:40px max(5vw,16px)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.foot img{height:30px;display:block}.foot p{opacity:.8;font-size:14px}
+</style>
+<footer class="foot"><div class="wrap"><img src="assets/iSchool_Logo_W.svg" alt="iSchool"><p id="footTxt">© 2026 iSchool · AI Courses Roadmap</p></div></footer>
+
+<style>
+/* hero */
+.hero{background:var(--blue);color:#fff;padding:clamp(40px,6vw,88px) max(5vw,16px) clamp(56px,7vw,104px);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.2}
+.hero .eb{display:inline-block;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:999px;font-weight:500;font-size:14px;margin-bottom:18px}
+.hero .lead{font-size:18px;opacity:.92;margin:18px 0 26px;max-width:560px}
+.hl{background:var(--orange);border-radius:14px;padding:0 .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:0 4px 0 #C76316}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+.opt{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:18px}
+.opt b{display:block;font-weight:600;font-size:17px;margin-bottom:4px}.opt span{font-size:14px;opacity:.88}
+.opt.star{background:#fff;color:var(--navy);border-color:#fff}.opt.star b{color:var(--blue)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.map{position:relative;aspect-ratio:1/1;max-width:540px;width:100%;justify-self:center}
+.map svg.route{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;width:31%;display:grid;justify-items:center;gap:8px;text-align:center}
+.stop .disc{width:100%;aspect-ratio:1;background:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 0 rgba(4,63,173,.45)}
+.stop img{width:62%;height:62%;object-fit:contain}
+.stop small{font-weight:600;font-size:14px;background:var(--deep);padding:4px 12px;border-radius:999px;white-space:nowrap}
+.stop.s1{inset-inline-start:0;top:4%}.stop.s2{inset-inline-end:0;top:30%}.stop.s3{inset-inline-start:12%;bottom:0}
+.stop.s2 .disc{background:var(--yellow)}
+@keyframes floaty{50%{transform:translateY(-8px)}}.stop .disc{animation:floaty 5s ease-in-out infinite}.stop.s2 .disc{animation-delay:-1.6s}.stop.s3 .disc{animation-delay:-3.2s}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.map{max-width:400px}}
+@media(max-width:480px){.opts{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* quiz */
+.quiz{max-width:760px;margin:0 auto}
+.qbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 22px}.qbar i{display:block;height:100%;background:var(--orange);border-radius:99px;transition:width .3s}
+.qmeta{font-size:14px;color:var(--mute);font-weight:500}
+.qq{font-size:clamp(20px,2.6vw,26px);font-weight:600;margin-bottom:20px}
+.ans{display:grid;gap:12px}
+.ans button{display:flex;gap:14px;align-items:center;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;color:var(--ink);font-size:16px;min-height:64px}
+.ans button:hover{border-color:var(--blue);background:var(--chip)}
+.ans .k{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:600}
+.res{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:center}
+.res img{width:120px;height:120px}.res h3{font-size:26px;margin:6px 0 8px}.res p{color:var(--mute);margin-bottom:18px}
+.qback{background:none;border:0;color:var(--blue);font-weight:500;min-height:44px;padding:0;margin-top:14px}
+@media(max-width:560px){.res{grid-template-columns:1fr}.res img{width:96px;height:96px}}
+</style>
+
+<style>
+/* method */
+.meth{display:grid;gap:22px}
+.mrow h3{font-size:18px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.mbar{display:grid;grid-template-columns:2fr 6fr 2fr;gap:8px}
+.mseg{border-radius:16px;padding:14px 16px;color:#fff;min-height:84px;display:grid;align-content:space-between}
+.mseg b{font-size:26px;font-weight:700;line-height:1}.mseg span{font-size:14px;line-height:1.35}
+.m1{background:var(--navy)}.m2{background:var(--blue)}.m3{background:var(--orange)}
+:root[data-theme=dark] .m1{background:#2E3E78}
+.mnote{display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--mute);font-size:15px;margin-top:6px}
+.mnote b{color:var(--ink);font-weight:600}
+@media(max-width:600px){.mbar{grid-template-columns:1fr}.mseg{min-height:0;grid-template-columns:auto 1fr;gap:12px;align-items:center}}
+</style>
+
+<style>
+/* tracks + tools */
+.track{display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;position:relative;overflow:hidden}
+.track .ill{width:112px;height:112px;position:absolute;inset-inline-end:20px;top:20px}
+.track .tag{font-size:13px;font-weight:600;color:var(--orange);letter-spacing:.01em}
+.track h3{font-size:clamp(22px,2.4vw,28px);padding-inline-end:120px}
+.track .sub{color:var(--mute);padding-inline-end:110px}
+.lvls{display:grid;gap:10px;margin:6px 0}
+.lv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;font-size:15px}
+.lv i{font-style:normal;font-weight:600;font-size:12px;background:var(--blue);color:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap;margin-top:2px}
+.lv:nth-child(2) i{background:var(--sky)}.lv:nth-child(3) i{background:var(--orange)}
+.tool{display:grid;gap:14px}
+.tool .logos{display:flex;flex-wrap:wrap;gap:12px}
+.lg{margin:0;display:grid;justify-items:center;gap:8px;width:96px}
+.lg span{width:80px;height:80px;border-radius:22px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 6px 0 var(--chip);color:#000}
+.lg svg{width:44px;height:44px}
+.lg figcaption{font-size:13px;font-weight:600;color:var(--mute);text-align:center;line-height:1.2}
+
+.tool .badge{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:20px}
+.tool ul{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+.tool .bf{border-top:1px solid var(--line);padding-top:12px;font-size:15px;color:var(--mute)}.tool .bf b{color:var(--ink);font-weight:600}
+.cta{background:var(--blue);color:#fff;border-radius:32px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.cta img{width:160px;height:160px;background:#fff;border-radius:50%;padding:26px;box-shadow:0 10px 0 var(--deep);animation:floaty 5s ease-in-out infinite}.cta p{opacity:.9;margin:10px 0 22px;font-size:17px}
+@media(max-width:640px){.cta{grid-template-columns:1fr}.cta img{width:112px;height:112px;padding:18px;order:-1}.track h3,.track .sub{padding-inline-end:84px}.track .ill{width:76px;height:76px}}
+</style>
+
+<style>
+/* course page */
+.chero{background:var(--blue);color:#fff;padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.chero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:center}
+.crumb{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;margin-bottom:16px}.crumb button{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:999px;padding:6px 14px;min-height:36px}
+.crumb span{background:var(--orange);border-radius:999px;padding:6px 14px}
+.chero h1{font-size:clamp(32px,4.8vw,56px);line-height:1.06}
+.chero .sub{font-size:19px;font-weight:500;margin:14px 0 12px;color:var(--yellow)}
+.chero .intro{opacity:.92;max-width:640px;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.stats span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
+.chero .art{background:#fff;border-radius:32px;aspect-ratio:1;display:grid;place-items:center;max-width:320px;justify-self:center;width:100%;box-shadow:0 14px 0 var(--deep)}
+.chero .art img{width:66%;height:66%}
+@media(max-width:760px){.chero .wrap{grid-template-columns:1fr}.chero .art{max-width:120px;border-radius:24px;box-shadow:0 8px 0 var(--deep);justify-self:start;order:-1}}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.tl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:4px}
+.tl b{font-weight:600}.tl span{font-size:14px;color:var(--mute);line-height:1.45}
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;counter-reset:c}
+.cc{border-radius:20px;padding:22px;background:var(--blue);color:#fff;display:grid;gap:8px}
+.cc:nth-child(2){background:var(--deep)}.cc:nth-child(3){background:var(--orange)}.cc:nth-child(4){background:var(--sky)}
+.cc b{font-size:18px;font-weight:600;line-height:1.25}.cc span{font-size:14px;opacity:.92}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px}
+.sk h3{display:flex;gap:10px;align-items:center;margin-bottom:16px}.sk h3 img{width:36px;height:36px}
+.sk ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sk li{background:var(--alt);border-radius:14px;padding:12px 14px;font-size:15px;font-weight:500;line-height:1.35}
+@media(max-width:480px){.sk ul{grid-template-columns:1fr}}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.road button{text-align:start;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px;color:var(--ink);display:grid;gap:4px;min-height:44px}
+.road button small{font-size:13px;font-weight:600;color:var(--mute)}.road button b{font-weight:600;font-size:16px;line-height:1.3}
+.road button[aria-selected=true]{border-color:var(--blue);background:var(--blue);color:#fff}.road button[aria-selected=true] small{color:var(--yellow)}
+@media(max-width:700px){.road{grid-template-columns:1fr}}
+.lvhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-bottom:24px;align-items:stretch}
+.lvhead .card{display:grid;gap:10px;align-content:start}
+.lvhead .proj{background:var(--orange);color:#fff;border:0}
+.proj h3{font-size:22px}.proj p{opacity:.95}.proj a{font-weight:600;color:#fff;overflow-wrap:anywhere}
+.proj .pl{display:grid;gap:10px;margin-top:4px}.proj .pi{background:rgba(255,255,255,.16);border-radius:14px;padding:10px 14px;font-size:15px}.proj .pi b{display:block;font-weight:600}
+@media(max-width:760px){.lvhead{grid-template-columns:1fr}}
+.sess{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.ss{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:10px;align-content:start}
+.ss .n{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ss .n b{width:44px;height:44px;border-radius:14px;background:var(--chip);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:16px}
+.ss .n em{font-style:normal;font-size:12px;font-weight:600;color:var(--orange);text-align:end}
+.ss h4{margin:0;font-size:17px;font-weight:600;line-height:1.3}
+.ss p{font-size:15px;color:var(--mute)}
+.ss .out{font-size:14px;background:var(--alt);border-radius:12px;padding:8px 12px}.ss .out b{font-weight:600;color:var(--blue)}
+.ss .chips .chip{font-size:12px;padding:4px 10px}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:28px;align-items:center;background:var(--navy);color:#fff;border-radius:32px;padding:clamp(26px,4vw,48px)}
+:root[data-theme=dark] .cap{background:#22336A}
+.cap .k{color:var(--yellow);font-weight:600;font-size:14px}.cap h2{margin:8px 0 12px}.cap p{opacity:.9}
+.cap .chips{margin-top:18px}.cap .chip{background:rgba(255,255,255,.14);color:#fff}
+@media(max-width:700px){.cap{grid-template-columns:1fr}}
+
+.pm{display:grid;gap:12px;margin-bottom:6px}.pm.two{grid-template-columns:1fr 1fr}
+.pm figure{margin:0;display:grid;gap:6px}.pm figcaption{font-size:13px;font-weight:600;opacity:.95}
+.pm .fr{position:relative;border-radius:16px;overflow:hidden;background:#111;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.pm img{display:block;width:100%;height:auto}
+.pm .web .fr{background:#fff;padding-top:22px}.dots{position:absolute;top:7px;inset-inline-start:10px;display:flex;gap:5px}.dots b{width:8px;height:8px;border-radius:50%;background:#E6EDF1}.dots b:first-child{background:#FF5F57}.dots b:nth-child(2){background:#FFBD2E}.dots b:nth-child(3){background:#28C840}
+.pm .film .fr{aspect-ratio:16/9}.pm .film img,.capm.film img{height:100%;object-fit:cover;animation:kb 12s ease-in-out infinite alternate}
+.pm figure.tall{width:100%;justify-items:center}.pm .tall .fr{width:220px;max-width:70%;aspect-ratio:300/530}.pm .tall img,.pm .film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 12s ease-in-out infinite alternate}.pm .tall figcaption{text-align:center}
+.pm .film .fr::after,.pm .tall .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 70%,rgba(0,0,0,.35))}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-2%)}}
+.capm{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 0 rgba(0,0,0,.25)}.capm img{display:block;width:100%}.capm.film{aspect-ratio:16/9}
+@media(max-width:480px){.pm.two{grid-template-columns:1fr}}
+.tl{grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}.tl .tlg{grid-row:span 2;width:56px;height:56px;border-radius:16px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:#000;box-shadow:0 4px 0 var(--chip)}.tl .tlg svg{width:30px;height:30px}
+.sk li{display:flex;align-items:center;gap:10px}.sk li img{width:34px;height:34px;flex:none}
+.tline{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:14px}
+.tline::before{content:"";position:absolute;top:10px;bottom:30px;inset-inline-start:calc(50% - 2px);width:4px;border-radius:4px;background:repeating-linear-gradient(var(--blue) 0 14px,transparent 14px 22px)}
+.ti{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center}
+.ti .node{grid-column:2;grid-row:1;justify-self:center;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center;border:4px solid var(--bg);box-shadow:0 0 0 2px var(--blue);position:relative;z-index:1}
+.ti .box{grid-row:1;display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 18px}
+.ti.l .box{grid-column:1}.ti.r .box{grid-column:3}
+.ti .box img{width:48px;height:48px;flex:none}.ti h4{margin:0;font-size:16px;font-weight:600;line-height:1.3}.ti p{font-size:14px;color:var(--mute);margin-top:2px;line-height:1.4}
+.tend{display:grid;justify-items:center;position:relative;z-index:1}.tend button,.tend span{background:var(--yellow);color:var(--navy);border:0;border-radius:999px;padding:10px 20px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+@media(min-width:761px){.ti+.ti{margin-top:-38px}}
+@media(max-width:760px){.tline::before{inset-inline-start:21px}.ti{grid-template-columns:46px minmax(0,1fr);gap:12px}.ti .node{grid-column:1}.ti.l .box,.ti.r .box{grid-column:2}.tend{justify-items:start}}
+.chero.wide .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.shot{position:relative;background:#fff;border-radius:18px;padding-top:34px;overflow:hidden;box-shadow:0 14px 0 var(--deep),0 30px 60px rgba(4,63,173,.35);transform:rotate(-1.2deg)}
+.shot .dots{top:12px;inset-inline-start:14px}.shot .url{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:12px;color:#597587;background:#F1F5F9;border-radius:999px;padding:2px 14px;direction:ltr;white-space:nowrap}@media(max-width:480px){.shot .url{display:none}}
+.shot img{display:block;width:100%;height:auto}
+@media(max-width:760px){.chero.wide .wrap{grid-template-columns:1fr}.shot{transform:none}}
+.capx{background:var(--navy);color:#fff;border-radius:32px;padding:clamp(24px,4vw,48px);display:grid;gap:28px}
+:root[data-theme=dark] .capx{background:#22336A}
+.capxh{max-width:760px;display:grid;gap:10px}.capxh .k{color:var(--yellow);font-weight:600;font-size:14px}.capxh p{opacity:.9}
+.capxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cl{background:#fff;color:var(--navy);border-radius:22px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.cl .fr{position:relative;padding-top:20px;background:#F1F5F9;border-bottom:1px solid #E6EDF1}.cl .dots{top:6px}.cl .fr img{display:block;width:100%;height:auto}
+.clb{padding:18px 20px 22px;display:grid;gap:8px;align-content:start}
+.lvb{font-size:13px;font-weight:600;color:var(--orange)}.cl h3{font-size:19px}.cl p{font-size:14.5px;color:#597587;line-height:1.5}
+.cl .chip{background:#EAF3FF;color:var(--navy);font-size:12px}.cl a{color:var(--blue);font-weight:600;font-size:14px;margin-top:4px}
+@media(max-width:900px){.capxg{grid-template-columns:1fr}}
+.capxt{display:flex;flex-wrap:wrap;gap:8px}.capxt button{min-height:44px;padding:8px 20px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:600}
+.capxt button[aria-selected=true]{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.cl.one{grid-template-rows:none;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch}
+.cl.one .fr{border-bottom:0;border-inline-end:1px solid #E6EDF1;display:flex;flex-direction:column;justify-content:center}
+.cl.one .clb{padding:28px;gap:12px;align-content:center}.cl.one h3{font-size:clamp(22px,2.4vw,28px)}.cl.one p{font-size:16px}
+.pis{display:grid;gap:8px}.pis div{background:#F7FAFF;border:1px solid #E6EDF1;border-radius:14px;padding:10px 14px;font-size:14px;color:#597587}.pis b{display:block;color:var(--navy);font-weight:600}
+.cl.one .btn{justify-self:start;color:#fff;margin-top:4px}
+@media(max-width:860px){.cl.one{grid-template-columns:1fr}.cl.one .fr{border-inline-end:0;border-bottom:1px solid #E6EDF1}}
+.pl{position:relative;overflow:hidden;background:#000;aspect-ratio:16/9}.pl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}.pl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot.film{background:#0B1022;padding:12px 12px 14px}.shot.film .pl{border-radius:10px}.shot.film .pl img{animation:kb 14s ease-in-out infinite alternate}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--orange);display:grid;place-items:center;font-size:24px;padding-inline-start:4px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.bar{position:absolute;left:14px;right:14px;bottom:12px;height:5px;border-radius:9px;background:rgba(255,255,255,.3)}.bar b{display:block;height:100%;width:38%;border-radius:9px;background:var(--orange);animation:prog 8s linear infinite}
+@keyframes prog{from{width:0}to{width:100%}}
+.cap2{display:block;color:#C9D6EA;font-size:13px;font-weight:600;margin-top:10px}
+.cl .fr.film{background:#0B1022;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:10px}.cl .fr.film .pl{border-radius:12px}.cl .fr.film small{color:#C9D6EA;font-size:13px;font-weight:600}
+.cl .fr.film.tallf{align-items:center}.cl .fr.film.tallf .pl{aspect-ratio:300/530;width:min(260px,70%)}
+@media(prefers-reduced-motion:reduce){.bar b{width:38%}}
+.other{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+</style>
+
+<script>
+{
+const T={
+en:{courses:"Courses",lang:"عربي",foot:"© 2026 iSchool · AI Courses Roadmap",
+ eb:"The AI roadmap",h1a:"Build your own",h1b:"AI journey.",
+ lead:"Two new courses where students direct AI like professionals. One builds real, live products with Claude. The other produces real commercials with AI. Start with one, or take both.",
+ o1t:"Dive into one",o1d:"Pick the course that sparks your interest and go deep for 24 sessions.",
+ o2t:"Master both",o2d:"Build the product, then make the ad that launches it.",
+ play:"Play to find your track",see:"See the courses",
+ stops:["Idea","AI builds","Launch"],
+ qlbl:"Find your track",qh:"Which course is your speed?",qp:"Three quick questions, then we suggest where to start.",
+ qof:(a,b)=>`Question ${a} of ${b}`,again:"Play again",
+ rlbl:"Your starting point",open:"Open course",both:"Want the full picture? Take both: build it, then market it.",
+ mlbl:"How every session works",mh:"Humans think. AI builds. Humans check.",
+ mp:"Both courses follow the same 20 / 60 / 20 method. Students plan first, direct AI through the heavy lifting, then test and review the result themselves.",
+ mn:[["Not vibe coding","students write the spec before Claude Code writes a line."],["Not just prompting","every shot is planned, budgeted and reviewed."]],
+ tlbl:"The tracks",th:"Choose your creative direction.",tp:"Each track runs 24 hands-on sessions over 3 levels, and every level ends in a finished, portfolio-ready project.",
+ flbl:"The flagship tools",fh:"The tools that power the journey.",fp:"Students learn each track's core tools in depth, then use them on real client-style projects.",
+ bestfor:"Best for",
+ ch:"Ready to start building?",cp:"Open a course to see all 24 sessions, the tools, and what students build at every level.",
+ home:"Home",cmeta:"Course",tools:"Industry-standard tools",toolsP:"The same tools working teams use, introduced step by step across the three levels.",
+ methH:"The method",concH:"Core concepts",skH:"Skills you'll build",tech:"Technical skills",soft:"Soft skills",
+ roadL:"The roadmap",roadH:"24 sessions · the complete journey",roadP:"Pick a level and follow its eight sessions in order, from the first brief to the finished project.",
+ level:"Level",sessions:"sessions",output:"Output",project:"Level project",live:"See it live",
+ capK:"Course deliverable",otherH:"Explore the other course",builtWith:"Built with"},
+ar:{courses:"الكورسات",lang:"English",foot:"© 2026 آي سكول · خريطة كورسات الذكاء الاصطناعي",
+ eb:"خريطة الذكاء الاصطناعي",h1a:"ابنِ رحلتك في",h1b:"الذكاء الاصطناعي.",
+ lead:"كورسان جديدان يوجّه فيهما الطلاب الذكاء الاصطناعي مثل المحترفين. في الأول يبنون منتجات حقيقية تعمل على الإنترنت باستخدام Claude، وفي الثاني ينتجون إعلانات حقيقية بالذكاء الاصطناعي. ابدأ بواحد، أو خذ الاثنين.",
+ o1t:"تعمّق في كورس واحد",o1d:"اختر الكورس الذي يشدّك وتعمّق فيه على مدار 24 حصة.",
+ o2t:"احترف الاثنين",o2d:"ابنِ المنتج، ثم اصنع الإعلان الذي يطلقه.",
+ play:"العب واكتشف مسارك",see:"شاهد الكورسات",
+ stops:["الفكرة","الذكاء الاصطناعي يبني","الإطلاق"],
+ qlbl:"اكتشف مسارك",qh:"أي كورس يناسبك؟",qp:"ثلاثة أسئلة سريعة، ثم نقترح عليك من أين تبدأ.",
+ qof:(a,b)=>`السؤال ${a} من ${b}`,again:"العب مرة أخرى",
+ rlbl:"نقطة البداية المناسبة لك",open:"افتح الكورس",both:"تريد الصورة كاملة؟ خذ الكورسين: ابنِ المنتج، ثم سوّق له.",
+ mlbl:"كيف تسير كل حصة",mh:"الإنسان يفكّر. الذكاء الاصطناعي يبني. الإنسان يراجع.",
+ mp:"يتبع الكورسان نفس منهجية 20 / 60 / 20: يخطط الطلاب أولًا، ثم يوجّهون الذكاء الاصطناعي في الجزء الأكبر من العمل، ثم يختبرون النتيجة ويراجعونها بأنفسهم.",
+ mn:[["ليس برمجة عشوائية","الطالب يكتب المواصفات قبل أن يكتب Claude Code أي سطر."],["ليس مجرد أوامر","كل لقطة مخطط لها ومحسوبة التكلفة ومراجَعة."]],
+ tlbl:"المسارات",th:"اختر اتجاهك الإبداعي.",tp:"كل مسار فيه 24 حصة عملية على 3 مستويات، وكل مستوى ينتهي بمشروع مكتمل يصلح لمعرض الأعمال.",
+ flbl:"الأدوات الرئيسية",fh:"الأدوات التي تقود الرحلة.",fp:"يتعلم الطلاب الأدوات الأساسية لكل مسار بعمق، ثم يستخدمونها في مشاريع حقيقية لعملاء.",
+ bestfor:"مناسب لـ",
+ ch:"مستعد تبدأ تبني؟",cp:"افتح أي كورس لترى الحصص الـ24، والأدوات، وما يبنيه الطلاب في كل مستوى.",
+ home:"الرئيسية",cmeta:"كورس",tools:"أدوات يستخدمها المحترفون",toolsP:"نفس الأدوات التي تعمل بها الفرق الحقيقية، نقدّمها خطوة بخطوة عبر المستويات الثلاثة.",
+ methH:"المنهجية",concH:"المفاهيم الأساسية",skH:"المهارات التي ستكتسبها",tech:"مهارات تقنية",soft:"مهارات شخصية",
+ roadL:"خريطة الرحلة",roadH:"24 حصة · الرحلة الكاملة",roadP:"اختر مستوى وتابع حصصه الثماني بالترتيب، من أول متطلبات حتى المشروع المكتمل.",
+ level:"المستوى",sessions:"حصص",output:"المخرَج",project:"مشروع المستوى",live:"شاهده مباشرة",
+ capK:"المشروع النهائي للكورس",otherH:"استكشف الكورس الآخر",builtWith:"الأدوات المستخدمة"}
+};
+
+const Q=[
+ {en:"When you look at a top-tier app or ad, what's the first thing you notice?",ar:"عندما ترى تطبيقًا أو إعلانًا مميزًا، ما أول شيء تلاحظه؟",
+  a:{en:"The stunning visuals and how cinematic it feels",ar:"الصورة المبهرة والإحساس السينمائي"},
+  b:{en:"How smoothly the buttons, pages and features work together",ar:"سلاسة عمل الأزرار والصفحات والخصائص مع بعضها"}},
+ {en:"A friend is opening a small business tomorrow. What would you rather make for them?",ar:"صديقك سيفتح مشروعًا صغيرًا غدًا. ماذا تفضّل أن تصنع له؟",
+  a:{en:"A launch ad that gets everyone talking",ar:"إعلان إطلاق يجعل الجميع يتحدث عنه"},
+  b:{en:"The website or app where customers order",ar:"الموقع أو التطبيق الذي يطلب منه العملاء"}},
+ {en:"Which job title sounds more like you in five years?",ar:"أي مسمى وظيفي يشبهك أكثر بعد خمس سنوات؟",
+  a:{en:"Creative director at an ad agency",ar:"مدير إبداعي في وكالة إعلانات"},
+  b:{en:"Product engineer or startup founder",ar:"مهندس منتجات أو مؤسس شركة ناشئة"}}
+];
+
+const C={
+claude:{hash:"product-engineering",ill:"assets/Design_Your_App_UI.svg",color:"#056FEC",
+ name:{en:"AI Product Engineering with Claude",ar:"هندسة المنتجات بالذكاء الاصطناعي مع Claude"},
+ tag:{en:"Build it · Claude + Claude Code",ar:"ابنِ المنتج · Claude + Claude Code"},
+ sub:{en:"Students direct AI like product engineers: they plan, build, test and ship, not just prompt.",ar:"يوجّه الطلاب الذكاء الاصطناعي مثل مهندسي المنتجات: يخططون ويبنون ويختبرون ويطلقون، لا يكتفون بكتابة الأوامر."},
+ intro:{en:"A three-level, project-based course. Students write requirements, user stories, a PRD and wireframes first, then direct Claude Code to build, and finally test, secure and deploy what it makes. Every level ends in a live, deployed product.",ar:"كورس قائم على المشاريع من ثلاثة مستويات. يكتب الطلاب المتطلبات وقصص المستخدم ووثيقة المنتج (PRD) والتصميمات المبدئية أولًا، ثم يوجّهون Claude Code للبناء، وأخيرًا يختبرون ما بُني ويؤمّنونه وينشرونه. كل مستوى ينتهي بمنتج حقيقي منشور على الإنترنت."},
+ stats:{en:["24 sessions","3 levels of 8","Claude + Claude Code","A live product every level"],ar:["24 حصة","3 مستويات × 8 حصص","Claude + Claude Code","منتج منشور في كل مستوى"]},
+ meth:{en:["Plan & design","AI-led build with Claude Code","Validate"],ar:["التخطيط والتصميم","البناء بقيادة Claude Code","المراجعة والتحقق"]},
+ tool:{name:"Claude + Claude Code",logos:[["claude","Claude"],["claudecode","Claude Code"],["figma","Figma"]],
+  d:{en:"Anthropic's AI model and its agentic coding tool, which plans, writes and tests code from the student's own spec.",ar:"نموذج الذكاء الاصطناعي من Anthropic وأداة البرمجة الذكية الخاصة به، التي تخطط وتكتب وتختبر الكود بناءً على مواصفات الطالب."},
+  b:{en:["Turn a PRD and wireframes into a working product","Connect Figma, Supabase and GitHub through MCP","Create custom Skills and subagents for real workflows"],ar:["تحويل وثيقة المنتج والتصميمات إلى منتج يعمل","ربط Figma وSupabase وGitHub عبر MCP","بناء Skills ووكلاء فرعيين لسير عمل حقيقي"]},
+  bf:{en:"Builders and future founders",ar:"البنّائين ومؤسسي المستقبل"}},
+ tools:[["claude", "Claude", {"en": "Ideas, PRDs and planning", "ar": "الأفكار ووثائق المنتج والتخطيط"}], ["claudecode", "Claude Code", {"en": "Agentic building and testing", "ar": "البناء والاختبار الذكي"}], ["figma", "Figma + MCP", {"en": "Screens and design handoff", "ar": "الشاشات وتسليم التصميم"}], ["github", "GitHub", {"en": "Version control and CI/CD", "ar": "إدارة النسخ وCI/CD"}], ["supabase", "Supabase", {"en": "Database, auth and security", "ar": "قاعدة البيانات والمصادقة والأمان"}], ["vercel", "Vercel", {"en": "Live deployment", "ar": "النشر المباشر"}]],
+ concepts:[[{en:"Product thinking",ar:"التفكير كصانع منتج"},{en:"Briefs, personas, user stories, MVP scope and the PRD",ar:"تحليل المتطلبات والشخصيات وقصص المستخدم ونطاق المنتج الأولي ووثيقة المنتج"}],[{en:"System design",ar:"تصميم الأنظمة"},{en:"Client-server architecture, databases, ERDs and APIs",ar:"معمارية العميل والخادم وقواعد البيانات ومخططات العلاقات والـAPI"}],[{en:"Agentic engineering",ar:"الهندسة بالوكلاء الأذكياء"},{en:"Plan Mode, CLAUDE.md, Skills, subagents and MCP",ar:"وضع التخطيط وCLAUDE.md وSkills والوكلاء الفرعيون وMCP"}],[{en:"Security & quality",ar:"الأمان والجودة"},{en:"Auth, RLS, secrets, testing and deployment",ar:"المصادقة وأمان الصفوف وحماية المفاتيح والاختبار والنشر"}]],
+ skills:{tech:{en:["Writing PRDs and user stories","UI/UX design and handoff","Directing Claude Code","Databases and SQL with Supabase","APIs, auth and integrations","Testing, security and deployment"],ar:["كتابة وثائق المنتج وقصص المستخدم","تصميم الواجهات وتسليمها","توجيه Claude Code","قواعد البيانات وSQL مع Supabase","الـAPI والمصادقة والتكامل","الاختبار والأمان والنشر"]},
+  soft:{en:["Product judgment","Client communication","Breaking big problems down","Critical review of AI output","Clear documentation","Demoing to a jury"],ar:["حسّ المنتج واتخاذ القرار","التواصل مع العميل","تقسيم المشكلات الكبيرة","المراجعة النقدية لمخرجات الذكاء الاصطناعي","التوثيق الواضح","العرض أمام لجنة تحكيم"]}},
+ levels:[
+  {t:{en:"AI Product Development Fundamentals",ar:"أساسيات تطوير المنتجات بالذكاء الاصطناعي"},r:{en:"Freelancer · the client agency handoff",ar:"مستقل · تسليم مشروع لعميل"},
+   p:{h:{en:"Three products, three portfolio pieces",ar:"ثلاثة منتجات، ثلاث قطع في معرض الأعمال"},d:{en:"Students build to a client's PRD and design. Each project is harder than the last and ends as a published product.",ar:"يبني الطلاب وفق وثيقة وتصميم من العميل. كل مشروع أصعب من سابقه وينتهي بمنتج منشور."},
+    items:[[{en:"Pharaoh's Hall · S1–3",ar:"قاعة الفرعون · ح1–3"},{en:"A multi-page museum website, from brief to first release",ar:"موقع متحف متعدد الصفحات، من المتطلبات حتى أول إصدار"}],[{en:"TechFest 2027 · S4–5",ar:"TechFest 2027 · ح4–5"},{en:"An event app with registration, business rules and a Supabase database",ar:"تطبيق فعاليات بالتسجيل وقواعد العمل وقاعدة بيانات Supabase"}],[{en:"ShopEase V1 · S6–8",ar:"ShopEase V1 · ح6–8"},{en:"An e-commerce site: debugged, tested, secured and handed off",ar:"متجر إلكتروني: تتبع الأخطاء والاختبار والتأمين ثم التسليم"}]]},
+   s:[[{"en": "Meet Claude & Plan the Product", "ar": "تعرّف على Claude وخطّط للمنتج"},{en:"Analyse a client brief, define personas and user stories, and draft the PRD with Claude.",ar:"تحليل متطلبات العميل وتحديد الشخصيات وقصص المستخدم وكتابة وثيقة المنتج مع Claude."},"Claude",{en:"Approved PRD for Pharaoh's Hall",ar:"وثيقة منتج معتمدة لقاعة الفرعون"},"Pharaoh's Hall"],
+    [{"en": "Design the Product: Claude Design & Figma", "ar": "صمّم المنتج: Claude Design وFigma"},{en:"Wireframe user journeys, prototype with Claude Design and refine in Figma through the Figma MCP.",ar:"رسم رحلات المستخدم وبناء نموذج أولي بـClaude Design وتحسينه في Figma عبر Figma MCP."},"Claude · Claude Design · Figma",null,"Pharaoh's Hall"],
+    [{"en": "Project Initiation with Claude Code", "ar": "بدء المشروع مع Claude Code"},{en:"Set up the project in Plan Mode: folders, dependencies, terminal basics, and Git commits and rollback.",ar:"تجهيز المشروع في وضع التخطيط: المجلدات والاعتماديات وأساسيات الطرفية وحفظ النسخ والتراجع بـGit."},"Claude Code · VS Code · GitHub",null,"Pharaoh's Hall"],
+    [{"en": "From Design to Functional Product", "ar": "من التصميم إلى منتج يعمل"},{en:"Break the design into tasks and build feature by feature with checkpoints.",ar:"تقسيم التصميم إلى مهام والبناء خاصية بخاصية مع نقاط مراجعة."},"Claude Code · VS Code · GitHub",{en:"Working event app: agenda, seat-limited registration and clash rules",ar:"تطبيق فعاليات يعمل: جدول وتسجيل بعدد مقاعد محدد وقواعد منع التعارض"},"TechFest 2027"],
+    [{"en": "Product Features, Logic & Databases", "ar": "خصائص المنتج والمنطق وقواعد البيانات"},{en:"Add application logic and JSON, then design tables and connect Supabase through its MCP.",ar:"إضافة منطق التطبيق وJSON، ثم تصميم الجداول وربط Supabase عبر MCP."},"Claude Code · Supabase MCP",{en:"TechFest connected to a Supabase database",ar:"تطبيق TechFest متصل بقاعدة بيانات Supabase"},"TechFest 2027"],
+    [{"en": "Debugging & Testing", "ar": "تتبع الأخطاء والاختبار"},{en:"Read errors, spot hallucinations, test with Claude Code and commit only verified fixes.",ar:"قراءة الأخطاء واكتشاف هلوسات الذكاء الاصطناعي والاختبار بـClaude Code وحفظ الإصلاحات المؤكدة فقط."},"Claude Code · Chrome DevTools",null,"ShopEase V1"],
+    [{"en": "Vibe Coding Risks, Data Protection & Quality Review", "ar": "مخاطر البرمجة العشوائية وحماية البيانات ومراجعة الجودة"},{en:"Find missing requirements and exposed secrets, protect sensitive data and run acceptance tests.",ar:"اكتشاف المتطلبات الناقصة والمفاتيح المكشوفة وحماية البيانات الحساسة وتشغيل اختبارات القبول."},"Claude Code · Supabase · Lighthouse",null,"ShopEase V1"],
+    [{"en": "Production, Launch & Client Handoff", "ar": "الإنتاج والإطلاق والتسليم للعميل"},{en:"Deploy to production, check accessibility and performance, document and present to the client.",ar:"النشر على بيئة الإنتاج وفحص سهولة الوصول والأداء والتوثيق والعرض على العميل."},"Lighthouse · GitHub Pages / Netlify",{en:"Live ShopEase V1 handed to the client",ar:"ShopEase V1 منشور ومُسلَّم للعميل"},"ShopEase V1"]]},
+  {t:{en:"AI Systems Development",ar:"تطوير الأنظمة بالذكاء الاصطناعي"},r:{en:"Under the hood of a giant",ar:"من داخل تطبيق عملاق"},
+   p:{h:{en:"FoodDash · a Talabat-style app",ar:"FoodDash · تطبيق على غرار طلبات"},d:{en:"A bilingual Cairo delivery app with live order tracking, customer, restaurant and admin roles, and AI “Mood to Meal” picks.",ar:"تطبيق توصيل ثنائي اللغة في القاهرة بتتبع مباشر للطلبات، وأدوار للعميل والمطعم والمسؤول، واقتراحات ذكية “من مزاجك لوجبتك”."},link:"https://fooddash-blond.vercel.app",media:[["assets/fooddash.webp",{en:"FoodDash · live walkthrough",ar:"FoodDash · جولة في التطبيق"},"web"]]},
+   s:[[{"en": "Under the Hood of Real Products", "ar": "من داخل المنتجات الحقيقية"},{en:"Analyse a real product: client-server architecture, system components, data flow and roles.",ar:"تحليل منتج حقيقي: معمارية العميل والخادم ومكوّنات النظام وتدفق البيانات والأدوار."},"Claude Code · diagrams.net",null,"FoodDash"],
+    [{"en": "Designing the System & Database", "ar": "تصميم النظام وقاعدة البيانات"},{en:"Compare SQL and NoSQL, model keys and relationships, and draw the ERD and UI flows.",ar:"المقارنة بين SQL وNoSQL وتصميم المفاتيح والعلاقات ورسم مخطط العلاقات ومسارات الواجهة."},"dbdiagram.io · Supabase MCP",null,"FoodDash"],
+    [{"en": "Database Implementation, Optimization & Data Management", "ar": "تنفيذ قاعدة البيانات وتحسينها وإدارة البيانات"},{en:"Write schemas and CRUD queries, add constraints and indexes, and fix common database problems.",ar:"كتابة المخططات واستعلامات CRUD وإضافة القيود والفهارس وحل مشكلات قواعد البيانات الشائعة."},"Claude Code · Supabase",null,"FoodDash"],
+    [{"en": "APIs, System Integration & the Gemini API", "ar": "الـAPI وتكامل الأنظمة وGemini API"},{en:"Master endpoints and HTTP, document APIs in Bruno, and integrate Gemini with server-side keys.",ar:"إتقان نقاط الاتصال وHTTP وتوثيق الـAPI في Bruno ودمج Gemini بمفاتيح محمية على الخادم."},"Bruno · Gemini API · DevTools",null,"FoodDash"],
+    [{"en": "Authentication, Authorization & User Management", "ar": "المصادقة والصلاحيات وإدارة المستخدمين"},{en:"Accounts, tokens and role-based access, RLS and “Continue with Google” sign-in with Supabase Auth.",ar:"الحسابات والرموز والصلاحيات حسب الدور وأمان الصفوف وتسجيل الدخول بحساب Google عبر Supabase Auth."},"Supabase Auth · Google Cloud",null,"FoodDash"],
+    [{"en": "Business Logic & Advanced AI Development", "ar": "منطق العمل والتطوير المتقدم بالذكاء الاصطناعي"},{en:"Rules, state and validation, plus CLAUDE.md, task management, Skills and MCP servers.",ar:"قواعد العمل والحالة والتحقق، إلى جانب CLAUDE.md وإدارة المهام وSkills وخوادم MCP."},"Claude Code · Skills · MCP",null,"FoodDash"],
+    [{"en": "Vibe Coding Security & System Validation", "ar": "أمان البرمجة بالذكاء الاصطناعي والتحقق من النظام"},{en:"Hunt broken access control, exposed keys, SQL injection and XSS, then run integration tests.",ar:"البحث عن ثغرات الصلاحيات والمفاتيح المكشوفة وحقن SQL وXSS، ثم تشغيل اختبارات التكامل."},"Claude Code · Bruno · DevTools",null,"FoodDash"],
+    [{"en": "Integrated Product Launch & Handoff", "ar": "إطلاق المنتج المتكامل وتسليمه"},{en:"End-to-end validation, CI/CD with GitHub Actions, deployment and a GitHub portfolio.",ar:"التحقق الشامل وCI/CD عبر GitHub Actions والنشر وبناء معرض أعمال على GitHub."},"GitHub Actions · Vercel / Netlify",{en:"FoodDash live and documented",ar:"FoodDash منشور وموثّق"},"FoodDash"]]},
+  {t:{en:"Advanced AI Product Engineering",ar:"هندسة المنتجات المتقدمة بالذكاء الاصطناعي"},r:{en:"Founder · the 0-to-1 product",ar:"مؤسس · منتج من الصفر"},
+   p:{h:{en:"Your own startup, from idea to live product",ar:"شركتك الناشئة، من الفكرة إلى منتج منشور"},d:{en:"Sample build: ShopEase V2, a full-stack store with an AI shopping assistant in English and Arabic. The level ends with an engineering jury.",ar:"نموذج: ShopEase V2، متجر متكامل بمساعد تسوق ذكي باللغتين العربية والإنجليزية. ينتهي المستوى بلجنة تحكيم هندسية."},link:"https://shopease-v2.pages.dev",media:[["assets/shopease.webp",{en:"ShopEase V2 · with the AI shopping assistant",ar:"ShopEase V2 · مع مساعد التسوق الذكي"},"web"]]},
+   s:[[{"en": "From Problem to Startup Product", "ar": "من المشكلة إلى منتج ناشئ"},{en:"Discover and validate a problem, define the value proposition, MVP, requirements and risks.",ar:"اكتشاف مشكلة والتحقق منها وتحديد القيمة المقدمة والمنتج الأولي والمتطلبات والمخاطر."},"Claude",null,"ShopEase V2"],
+    [{"en": "Architect & Design Before Building", "ar": "صمّم المعمارية قبل البناء"},{en:"Choose the stack, design modular architecture and API contracts, and design the UI in Google Stitch.",ar:"اختيار التقنيات وتصميم معمارية مرنة وعقود الـAPI وتصميم الواجهة في Google Stitch."},"Google Stitch · Figma MCP · Supabase",null,"ShopEase V2"],
+    [{"en": "Advanced Claude Code & Project Engineering", "ar": "Claude Code المتقدم وهندسة المشاريع"},{en:"Project memory with CLAUDE.md, context engineering, feature specs, Git branches and change approval.",ar:"ذاكرة المشروع بـCLAUDE.md وهندسة السياق ومواصفات الخصائص وفروع Git واعتماد التغييرات."},"Claude Code · GitHub Actions",null,"ShopEase V2"],
+    [{"en": "Custom Claude Skills & Agentic Workflows", "ar": "Claude Skills مخصصة وسير عمل بالوكلاء"},{en:"Build reusable Skills, delegate to subagents, and set human approvals and tool permissions.",ar:"بناء Skills قابلة لإعادة الاستخدام وتفويض الوكلاء الفرعيين وضبط الموافقات البشرية وصلاحيات الأدوات."},"Claude Skills · subagents",null,"ShopEase V2"],
+    [{"en": "MCP, APIs & Intelligent Integrations", "ar": "MCP والـAPI والتكاملات الذكية"},{en:"Connect external services through MCP and APIs with secure read/write permissions.",ar:"ربط الخدمات الخارجية عبر MCP والـAPI بصلاحيات قراءة وكتابة آمنة."},"MCP servers · Gemini API · Bruno",null,"ShopEase V2"],
+    [{"en": "Automation & Advanced Testing", "ar": "الأتمتة والاختبار المتقدم"},{en:"Webhooks and automations, plus unit, integration, end-to-end and regression tests.",ar:"الـWebhooks والأتمتة، إلى جانب اختبارات الوحدات والتكامل والاختبارات الشاملة واختبارات الانحدار."},"n8n · Playwright",null,"ShopEase V2"],
+    [{"en": "Vibe Coding Security & Production Readiness", "ar": "أمان البرمجة بالذكاء الاصطناعي والجاهزية للإنتاج"},{en:"Threat modelling and a security audit, RLS and secrets, performance and acceptance tests.",ar:"نمذجة التهديدات وتدقيق الأمان وأمان الصفوف والمفاتيح والأداء واختبارات القبول."},"Playwright · Lighthouse",null,"ShopEase V2"],
+    [{"en": "Production, Launch & Engineering Jury", "ar": "الإنتاج والإطلاق ولجنة التحكيم الهندسية"},{en:"Release management, deployment and monitoring, then defend architecture and security to a jury.",ar:"إدارة الإصدارات والنشر والمراقبة، ثم الدفاع عن المعمارية والأمان أمام لجنة التحكيم."},"GitHub Actions · Vercel / Netlify",{en:"Live startup product + jury Q&A",ar:"منتج ناشئ منشور + أسئلة لجنة التحكيم"},"ShopEase V2"]]}
+ ],
+ cap:{h:{en:"The Founder's 0-to-1 Product",ar:"منتج المؤسس من الصفر"},d:{en:"Students finish with their own startup product: researched, designed, built with Claude Code, security-audited, deployed, and defended in front of an engineering jury. Together with the earlier builds, that's five live products in one portfolio.",ar:"ينهي الطلاب الكورس بمنتج شركتهم الناشئة: بحث وتصميم وبناء بـClaude Code وتدقيق أمني ونشر، ثم الدفاع عنه أمام لجنة تحكيم هندسية. ومع مشاريع المستويات السابقة، يصبح لديهم خمسة منتجات منشورة في معرض أعمال واحد."},w:["Claude Code","Claude Skills","Supabase","GitHub Actions","Vercel"]}
+},
+cinema:{hash:"cinematography",ill:"assets/Final_Cinematic_Render.svg",color:"#FF7F1C",
+ name:{en:"AI Cinematography & Commercial Production",ar:"التصوير السينمائي والإنتاج الإعلاني بالذكاء الاصطناعي"},
+ tag:{en:"Market it · Google Flow + ElevenLabs",ar:"سوّق المنتج · Google Flow + ElevenLabs"},
+ sub:{en:"Students direct AI like a film crew: they plan the shots, generate with intent, then edit and review.",ar:"يوجّه الطلاب الذكاء الاصطناعي مثل طاقم تصوير: يخططون اللقطات، ويولّدونها بهدف واضح، ثم يمنتجون ويراجعون."},
+ intro:{en:"A three-level course that follows real creative-agency workflows. Students learn camera language, lighting, sound design and storytelling, and budget with a draft-first pipeline before any paid render. Every level ends in a finished, publish-ready film.",ar:"كورس من ثلاثة مستويات يتبع طريقة عمل وكالات الإعلان الحقيقية. يتعلم الطلاب لغة الكاميرا والإضاءة وتصميم الصوت ورواية القصص، ويديرون الميزانية بمبدأ “المسودة أولًا” قبل أي توليد مدفوع. كل مستوى ينتهي بفيلم مكتمل جاهز للنشر."},
+ stats:{en:["24 sessions","3 levels of 8","6 months","A publish-ready film every level"],ar:["24 حصة","3 مستويات × 8 حصص","6 أشهر","فيلم جاهز للنشر في كل مستوى"]},
+ meth:{en:["Script & plan","AI generation, directed shot by shot","Edit & review"],ar:["السيناريو والتخطيط","التوليد بالذكاء الاصطناعي لقطة بلقطة","المونتاج والمراجعة"]},
+ tool:{name:"Google Flow + ElevenLabs",logos:[["google","Google Flow"],["elevenlabs","ElevenLabs"]],
+  d:{en:"Google's AI filmmaking studio for keyframes and image-to-video shots, paired with ElevenLabs for voice, dubbing, music and sound effects.",ar:"استوديو Google لصناعة الأفلام بالذكاء الاصطناعي لتوليد الإطارات وتحويل الصور إلى فيديو، مع ElevenLabs للتعليق الصوتي والدبلجة والموسيقى والمؤثرات."},
+  b:{en:["Generate cinematic keyframes and direct camera motion","Lock characters and products across every shot","Voice direction, bilingual dubbing and sound design"],ar:["توليد إطارات سينمائية وتوجيه حركة الكاميرا","تثبيت الشخصيات والمنتجات عبر كل اللقطات","توجيه الأداء الصوتي والدبلجة بلغتين وتصميم الصوت"]},
+  bf:{en:"Creators, filmmakers and marketers",ar:"صنّاع المحتوى والأفلام والمسوّقين"}},
+ tools:[["openai", "ChatGPT", {"en": "Briefs, scripts and shot lists", "ar": "المتطلبات والسيناريو وقوائم اللقطات"}], ["google", "Google Flow", {"en": "Keyframes and image-to-video", "ar": "الإطارات وتحويل الصور إلى فيديو"}], ["elevenlabs", "ElevenLabs", {"en": "Voice, dubbing, music and SFX", "ar": "الصوت والدبلجة والموسيقى والمؤثرات"}], ["capcut", "CapCut", {"en": "Editing, transitions and captions", "ar": "المونتاج والانتقالات والترجمة"}], ["manus", "Manus", {"en": "Agentic production workflows", "ar": "سير عمل إنتاجي بالوكلاء"}]],
+ concepts:[[{en:"Camera language",ar:"لغة الكاميرا"},{en:"Shot sizes, angles, focal length, lighting and movement",ar:"أحجام اللقطات والزوايا والبعد البؤري والإضاءة والحركة"}],[{en:"Draft-first budgeting",ar:"الميزانية بمبدأ المسودة أولًا"},{en:"Plan AI credits and approve drafts before paid renders",ar:"تخطيط رصيد الذكاء الاصطناعي واعتماد المسودات قبل التوليد المدفوع"}],[{en:"Consistency & continuity",ar:"الثبات والاستمرارية"},{en:"Locked characters and products across shots and episodes",ar:"شخصيات ومنتجات ثابتة عبر اللقطات والحلقات"}],[{en:"Commercial ethics",ar:"أخلاقيات العمل الإعلاني"},{en:"AI licensing, voice consent, rights and client management",ar:"تراخيص الذكاء الاصطناعي وموافقة أصحاب الأصوات والحقوق وإدارة العملاء"}]],
+ skills:{tech:{en:["Creative briefs and ad scripts","Storyboarding and shot planning","AI image and video generation","Voice, dubbing and sound design","Motion design with Remotion","Multi-format editing and A/B tests"],ar:["المتطلبات الإبداعية وسيناريو الإعلان","لوحات القصة وتخطيط اللقطات","توليد الصور والفيديو بالذكاء الاصطناعي","الصوت والدبلجة وتصميم المؤثرات","تصميم الحركة بـRemotion","المونتاج متعدد المقاسات واختبارات A/B"]},
+  soft:{en:["Creative vision","Visual storytelling","Budget management","Client management and pricing","Working in agency roles","Pitching to clients"],ar:["الرؤية الإبداعية","الحكي البصري","إدارة الميزانية","إدارة العملاء والتسعير","العمل بأدوار الوكالة","عرض الأفكار على العملاء"]}},
+ levels:[
+  {t:{en:"Creative Direction, AI Cinematography & Basic Commercial Production",ar:"الإخراج الإبداعي والتصوير بالذكاء الاصطناعي وأساسيات الإنتاج الإعلاني"},r:{en:"Product ad + club trailer",ar:"إعلان منتج + تريلر نادٍ"},
+   p:{h:{en:"PULSE silent commercial + Al Ahly club trailer",ar:"إعلان PULSE الصامت + تريلر النادي الأهلي"},d:{en:"Students direct a 15–20 second silent product commercial for PULSE headphones, then a narrated trailer for Al Ahly club.",ar:"يُخرج الطلاب إعلانًا صامتًا لسماعات PULSE مدته 15–20 ثانية، ثم تريلرًا بتعليق صوتي للنادي الأهلي."},media:[["assets/pulse.jpg",{en:"L1 · PULSE headphones ad",ar:"م1 · إعلان سماعات PULSE"},"film"],["assets/ahly.jpg",{en:"L1 · Al Ahly club trailer",ar:"م1 · تريلر النادي الأهلي"},"film"]]},
+   s:[[{"en": "The Language of Cinema & Advertising", "ar": "لغة السينما والإعلان"},{en:"Cinema basics, shot sizes and composition, lighting, target audience and ad storytelling.",ar:"أساسيات السينما وأحجام اللقطات والتكوين والإضاءة والجمهور المستهدف والحكي الإعلاني."},"ChatGPT · Canva",{en:"Creative brief + 15-sec ad script",ar:"متطلبات إبداعية + سيناريو إعلان 15 ثانية"},""],
+    [{"en": "Studio Budgeting & Draft-First Pipeline", "ar": "ميزانية الاستوديو ومبدأ المسودة أولًا"},{en:"Storyboard the ad, plan shots and budget AI credits before anything is rendered.",ar:"رسم لوحة القصة وتخطيط اللقطات وميزانية رصيد الذكاء الاصطناعي قبل أي توليد."},"ChatGPT · Canva",{en:"6-frame storyboard + budget ledger",ar:"لوحة قصة من 6 إطارات + سجل الميزانية"},""],
+    [{"en": "AI Cinematography & Visual Style", "ar": "التصوير السينمائي بالذكاء الاصطناعي والأسلوب البصري"},{en:"Generate images with intent: camera angle, focal length, depth of field, lighting and colour.",ar:"توليد الصور بهدف: زاوية الكاميرا والبعد البؤري وعمق الميدان والإضاءة والألوان."},"Google Flow · Canva",{en:"3 cinematic keyframes + visual style guide",ar:"3 إطارات سينمائية + دليل الأسلوب البصري"},""],
+    [{"en": "Camera Choreography & Motion Control", "ar": "تصميم حركة الكاميرا والتحكم في الحركة"},{en:"Camera movement, motion prompting and image-to-video generation, with a motion quality review.",ar:"حركة الكاميرا وأوامر الحركة وتحويل الصور إلى فيديو مع مراجعة جودة الحركة."},"Google Flow · CapCut",{en:"3 motion draft clips",ar:"3 مقاطع حركة مبدئية"},""],
+    [{"en": "Locked Characters & Product Consistency", "ar": "تثبيت الشخصيات واتساق المنتج"},{en:"Character references and product sheets that keep every shot visually consistent.",ar:"مراجع الشخصيات وصفحات المنتج للحفاظ على ثبات الشكل في كل لقطة."},"Google Flow · Canva",{en:"Character bible + product reference sheet",ar:"دليل الشخصية + صفحة مرجعية للمنتج"},"PULSE"],
+    [{"en": "Direct Your First Silent Commercial", "ar": "أخرِج أول إعلان صامت لك"},{en:"Visual storytelling, shot sequencing and pacing: tell the story with no narration.",ar:"الحكي البصري وترتيب اللقطات والإيقاع: احكِ القصة دون تعليق صوتي."},"Google Flow · CapCut",{en:"15–20 sec silent commercial (PULSE)",ar:"إعلان صامت 15–20 ثانية (PULSE)"},"PULSE"],
+    [{"en": "AI Creative Direction & MCP Workflows", "ar": "الإخراج الإبداعي بالذكاء الاصطناعي وسير عمل MCP"},{en:"MCP basics, structured prompting and brief-to-shot-list workflows.",ar:"أساسيات MCP والأوامر المنظمة وسير العمل من المتطلبات إلى قائمة اللقطات."},"ChatGPT · Canva",{en:"AI director prompt system + workflow",ar:"نظام أوامر المخرج الذكي + سير العمل"},"Al Ahly"],
+    [{"en": "AI Voice Direction & Commercial Narration", "ar": "توجيه الأصوات الذكية والتعليق الإعلاني"},{en:"Choose and direct AI voices for emotion, pronunciation and pacing, then add SFX and music.",ar:"اختيار الأصوات الذكية وتوجيهها للمشاعر والنطق والإيقاع، ثم إضافة المؤثرات والموسيقى."},"ElevenLabs · CapCut",{en:"Narrated club trailer (Al Ahly)",ar:"تريلر النادي بتعليق صوتي (الأهلي)"},"Al Ahly"]]},
+  {t:{en:"Advanced Audio, Commercial Storytelling & Programmatic Video",ar:"الصوت المتقدم والحكي الإعلاني وأساسيات الفيديو البرمجي"},r:{en:"Character-consistent micro-series",ar:"مسلسل قصير بشخصيات ثابتة"},
+   p:{h:{en:"“5% Left” · a commercial micro-series",ar:"“5% Left” · مسلسل إعلاني قصير"},d:{en:"A three-episode commercial micro-series for SOLA, with the same characters in every episode, original audio and cliffhangers.",ar:"مسلسل إعلاني من ثلاث حلقات لعلامة SOLA، بنفس الشخصيات في كل حلقة، وصوت أصلي، ونهايات مشوّقة."},media:[["assets/five-left.jpg",{en:"L2 · “5% Left” episode 1",ar:"م2 · “5% Left” الحلقة 1"},"tall"]]},
+   s:[[{"en": "Sound Design, Foley & AI Music", "ar": "تصميم الصوت والمؤثرات والموسيقى بالذكاء الاصطناعي"},{en:"Generate music, create foley and SFX, then layer, sync and mix the audio.",ar:"توليد الموسيقى وصنع المؤثرات الصوتية، ثم تركيب الطبقات ومزامنتها ومزجها."},"ElevenLabs · CapCut AI",{en:"Voice + music + SFX audio pack",ar:"حزمة صوت: تعليق + موسيقى + مؤثرات"},"5% Left"],
+    [{"en": "Bilingual Dubbing & UGC Advertising", "ar": "الدبلجة بلغتين وإعلانات المستخدمين"},{en:"Arabic/English dubbing, localisation and lip-sync, talking characters and UGC ad formats.",ar:"الدبلجة بالعربية والإنجليزية والتوطين ومزامنة الشفاه والشخصيات المتحدثة وإعلانات المستخدمين."},"ElevenLabs · CapCut AI",{en:"Bilingual 15-sec UGC commercial",ar:"إعلان UGC ثنائي اللغة 15 ثانية"},"5% Left"],
+    [{"en": "Directing a Commercial Micro-Series", "ar": "إخراج مسلسل إعلاني قصير"},{en:"Multi-episode storytelling, character continuity, cliffhangers and batch production.",ar:"الحكي متعدد الحلقات واستمرارية الشخصيات والنهايات المشوقة والإنتاج على دفعات."},"ChatGPT · Google Flow",{en:"3 rough-cut episodes",ar:"3 حلقات بمونتاج مبدئي"},"5% Left"],
+    [{"en": "Micro-Series Screening & Studio Review", "ar": "عرض المسلسل القصير ومراجعة الاستوديو"},{en:"Final edit, audio balance, quality and budget review, then a studio screening.",ar:"المونتاج النهائي وضبط الصوت ومراجعة الجودة والميزانية، ثم عرض في الاستوديو."},"CapCut AI · ElevenLabs",{en:"Final 3-episode micro-series",ar:"المسلسل النهائي من 3 حلقات"},"5% Left"],
+    [{"en": "Inside an AI Creative Agency", "ar": "داخل وكالة إبداعية بالذكاء الاصطناعي"},{en:"Agency roles, client briefs, brand guidelines and organised asset management.",ar:"أدوار الوكالة ومتطلبات العملاء وأدلة الهوية وإدارة الملفات بشكل منظم."},"Canva · ChatGPT",{en:"Agency workspace + brand kit",ar:"مساحة عمل الوكالة + هوية العلامة"},"5% Left"],
+    [{"en": "Animate with AI & Remotion", "ar": "التحريك بالذكاء الاصطناعي وRemotion"},{en:"Programmatic animation: compositions, frames, FPS and rendering video from code.",ar:"التحريك البرمجي: التكوينات والإطارات ومعدل الإطارات وإخراج الفيديو من الكود."},"Remotion · VS Code",{en:"5-sec animated brand intro",ar:"مقدمة متحركة للعلامة 5 ثوانٍ"},"5% Left"],
+    [{"en": "Programmatic Video & Audio Assembly", "ar": "تجميع الفيديو والصوت برمجيًا"},{en:"Sequence scenes, import media, time audio layers and assemble video with code.",ar:"ترتيب المشاهد واستيراد الوسائط وتوقيت طبقات الصوت وتجميع الفيديو بالكود."},"Remotion · VS Code",{en:"Multi-scene commercial",ar:"إعلان متعدد المشاهد"},"5% Left"],
+    [{"en": "Kinetic Typography & Animated Captions", "ar": "الخطوط المتحركة والترجمة المتحركة"},{en:"Animated type, text hierarchy, easing and timing, and captions synced to speech.",ar:"الخطوط المتحركة وتسلسل النصوص والتسارع والتوقيت وترجمة متزامنة مع الكلام."},"CapCut AI",{en:"Branded vertical reel",ar:"ريل عمودي بهوية العلامة"},"5% Left"]]},
+  {t:{en:"Motion Design, Creative Automation & AI Agency Production",ar:"تصميم الحركة والأتمتة الإبداعية وإنتاج وكالة إعلانية بالذكاء الاصطناعي"},r:{en:"Full campaign as an AI agency",ar:"حملة كاملة كوكالة ذكاء اصطناعي"},
+   p:{h:{en:"AI Creative Agency Campaign",ar:"حملة وكالة إبداعية بالذكاء الاصطناعي"},d:{en:"Students run their own AI production agency: three final ads, a 30–60 second director reel and a client pitch deck.",ar:"يدير الطلاب وكالة إنتاج خاصة بهم: ثلاثة إعلانات نهائية، وريل للمخرج مدته 30–60 ثانية، وعرض تقديمي للعميل."}},
+   s:[[{"en": "Product UI Overlays & Launch Animations", "ar": "طبقات واجهة المنتج ورسوم الإطلاق المتحركة"},{en:"App mockups and screen recordings with animated text, UI highlights and feature callouts.",ar:"نماذج التطبيقات وتسجيلات الشاشة مع نصوص متحركة وإبراز الواجهة والخصائص."},"Canva · CapCut",{en:"20-sec product feature spotlight",ar:"إبراز خاصية منتج في 20 ثانية"},"Agency campaign"],
+    [{"en": "Transitions, Brand Motion & Animated CTAs", "ar": "الانتقالات وحركة العلامة ودعوات الإجراء المتحركة"},{en:"Scene transitions, logo animation, branded text, promo badges and end cards.",ar:"انتقالات المشاهد وتحريك الشعار والنصوص بهوية العلامة وشارات العروض وبطاقات النهاية."},"CapCut · Canva",{en:"30-sec branded vertical commercial",ar:"إعلان عمودي بهوية العلامة 30 ثانية"},"Agency campaign"],
+    [{"en": "Build an End-to-End AI Production Pipeline", "ar": "ابنِ خط إنتاج متكامل بالذكاء الاصطناعي"},{en:"A reusable brief-to-video workflow with approval checkpoints from image to audio.",ar:"سير عمل قابل لإعادة الاستخدام من المتطلبات إلى الفيديو مع نقاط اعتماد من الصورة حتى الصوت."},"Manus · Google Flow · ElevenLabs",{en:"Reusable workflow + 15-sec ad",ar:"سير عمل قابل لإعادة الاستخدام + إعلان 15 ثانية"},"Agency campaign"],
+    [{"en": "A/B Creative Testing & Multi-Format Scaling", "ar": "اختبارات A/B الإبداعية والتوسع بمقاسات متعددة"},{en:"Alternate hooks, controlled comparisons and adapting one edit to every aspect ratio.",ar:"بدايات بديلة للإعلان ومقارنات مضبوطة وتحويل المونتاج لكل المقاسات."},"ChatGPT · CapCut · Canva",{en:"3 hook variations + 9:16 and 16:9 exports",ar:"3 بدايات بديلة + نسخ 9:16 و16:9"},"Agency campaign"],
+    [{"en": "Commercial Ethics, Licensing & Client Management", "ar": "أخلاقيات الإعلان والتراخيص وإدارة العملاء"},{en:"AI licensing and voice consent, commercial rights, proposals, pricing and revisions.",ar:"تراخيص الذكاء الاصطناعي وموافقة أصحاب الأصوات والحقوق التجارية والعروض والتسعير والتعديلات."},"ChatGPT · Canva",{en:"Client brief + rate card + licensing checklist",ar:"متطلبات العميل + قائمة الأسعار + قائمة التراخيص"},"Agency campaign"],
+    [{"en": "Campaign Strategy & Pre-Production", "ar": "استراتيجية الحملة وما قبل الإنتاج"},{en:"Audience targeting, three ad directions with storyboards, asset planning and credit budgeting.",ar:"استهداف الجمهور وثلاثة اتجاهات إعلانية بلوحات قصة وتخطيط الملفات وميزانية الرصيد."},"ChatGPT · Canva · Manus",{en:"Campaign brief + 3 storyboards + asset plan",ar:"متطلبات الحملة + 3 لوحات قصة + خطة الملفات"},"Agency campaign"],
+    [{"en": "Capstone Production Sprint", "ar": "سباق إنتاج المشروع النهائي"},{en:"Approve the brief, generate and animate shots, create audio and assemble three rough cuts.",ar:"اعتماد المتطلبات وتوليد اللقطات وتحريكها وصنع الصوت وتجميع ثلاثة مونتاجات مبدئية."},"Google Flow · ElevenLabs · CapCut",{en:"3 rough ad cuts + campaign asset library",ar:"3 إعلانات مبدئية + مكتبة ملفات الحملة"},"Agency campaign"],
+    [{"en": "Capstone Finalization & Agency Pitch", "ar": "إنهاء المشروع النهائي وعرض الوكالة"},{en:"Motion graphics, captions, audio mix and final exports, then pitch to the client.",ar:"الرسوم المتحركة والترجمة ومزج الصوت والنسخ النهائية، ثم العرض على العميل."},"CapCut · ElevenLabs · Canva",{en:"3 final ads + director reel + pitch deck",ar:"3 إعلانات نهائية + ريل المخرج + عرض تقديمي"},"Agency campaign"]]}
+ ],
+ cap:{h:{en:"AI Creative Agency Campaign",ar:"حملة الوكالة الإبداعية بالذكاء الاصطناعي"},d:{en:"Students act as a full AI production agency for a client: strategy, storyboards, generation, sound and edit, delivered as three finished ads, a 30–60 second director reel and a pitch deck. With the PULSE ad, the Al Ahly trailer and “5% Left”, it completes a real showreel.",ar:"يعمل الطلاب كوكالة إنتاج متكاملة لعميل حقيقي: الاستراتيجية ولوحات القصة والتوليد والصوت والمونتاج، ويسلّمون ثلاثة إعلانات نهائية وريل للمخرج مدته 30–60 ثانية وعرضًا تقديميًا. ومع إعلان PULSE وتريلر الأهلي و“5% Left” يكتمل معرض أعمال حقيقي."},w:["Google Flow","ElevenLabs","CapCut","Canva","Manus"]}
+}
+};
+
+const PN={"Pharaoh's Hall":"قاعة الفرعون","Al Ahly":"الأهلي","Agency campaign":"حملة الوكالة"};
+const LG={"claude": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z\" fill=\"#D97757\" fill-rule=\"nonzero\"></path></svg>", "claudecode": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path clip-rule=\"evenodd\" d=\"M20.998 10.949H24v3.102h-3v3.028h-1.487V20H18v-2.921h-1.487V20H15v-2.921H9V20H7.488v-2.921H6V20H4.487v-2.921H3V14.05H0V10.95h3V5h17.998v5.949zM6 10.949h1.488V8.102H6v2.847zm10.51 0H18V8.102h-1.49v2.847z\" fill=\"#D97757\" fill-rule=\"evenodd\"></path></svg>", "figma": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 20a4 4 0 014-4h4v4a4 4 0 01-8 0z\" fill=\"#24CB71\"></path><path d=\"M12 0v8h4a4 4 0 000-8h-4z\" fill=\"#FF7237\"></path><path d=\"M15.967 16a4 4 0 100-8 4 4 0 000 8z\" fill=\"#00B6FF\"></path><path d=\"M4 4a4 4 0 004 4h4V0H8a4 4 0 00-4 4z\" fill=\"#FF3737\"></path><path d=\"M4 12a4 4 0 004 4h4V8H8a4 4 0 00-4 4z\" fill=\"#874FFF\"></path></svg>", "google": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M23 12.245c0-.905-.075-1.565-.236-2.25h-10.54v4.083h6.186c-.124 1.014-.797 2.542-2.294 3.569l-.021.136 3.332 2.53.23.022C21.779 18.417 23 15.593 23 12.245z\" fill=\"#4285F4\"></path><path d=\"M12.225 23c3.03 0 5.574-.978 7.433-2.665l-3.542-2.688c-.948.648-2.22 1.1-3.891 1.1a6.745 6.745 0 01-6.386-4.572l-.132.011-3.465 2.628-.045.124C4.043 20.531 7.835 23 12.225 23z\" fill=\"#34A853\"></path><path d=\"M5.84 14.175A6.65 6.65 0 015.463 12c0-.758.138-1.491.361-2.175l-.006-.147-3.508-2.67-.115.054A10.831 10.831 0 001 12c0 1.772.436 3.447 1.197 4.938l3.642-2.763z\" fill=\"#FBBC05\"></path><path d=\"M12.225 5.253c2.108 0 3.529.892 4.34 1.638l3.167-3.031C17.787 2.088 15.255 1 12.225 1 7.834 1 4.043 3.469 2.197 7.062l3.63 2.763a6.77 6.77 0 016.398-4.572z\" fill=\"#EB4335\"></path></svg>", "elevenlabs": "<svg aria-hidden=\"true\" fill=\"currentColor\" fill-rule=\"evenodd\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5 0h5v24H5V0zM14 0h5v24h-5V0z\"></path></svg>", "github": "<svg aria-hidden=\"true\" fill=\"currentColor\" fill-rule=\"evenodd\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 0c6.63 0 12 5.276 12 11.79-.001 5.067-3.29 9.567-8.175 11.187-.6.118-.825-.25-.825-.56 0-.398.015-1.665.015-3.242 0-1.105-.375-1.813-.81-2.181 2.67-.295 5.475-1.297 5.475-5.822 0-1.297-.465-2.344-1.23-3.169.12-.295.54-1.503-.12-3.125 0 0-1.005-.324-3.3 1.209a11.32 11.32 0 00-3-.398c-1.02 0-2.04.133-3 .398-2.295-1.518-3.3-1.209-3.3-1.209-.66 1.622-.24 2.83-.12 3.125-.765.825-1.23 1.887-1.23 3.169 0 4.51 2.79 5.527 5.46 5.822-.345.294-.66.81-.765 1.577-.69.31-2.415.81-3.495-.973-.225-.354-.9-1.223-1.845-1.209-1.005.015-.405.56.015.781.51.28 1.095 1.327 1.23 1.666.24.663 1.02 1.93 4.035 1.385 0 .988.015 1.916.015 2.196 0 .31-.225.664-.825.56C3.303 21.374-.003 16.867 0 11.791 0 5.276 5.37 0 12 0z\"></path></svg>", "vercel": "<svg aria-hidden=\"true\" fill=\"currentColor\" fill-rule=\"evenodd\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 0l12 20.785H0L12 0z\"></path></svg>", "openai": "<svg aria-hidden=\"true\" fill=\"currentColor\" fill-rule=\"evenodd\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z\"></path></svg>", "capcut": "<svg aria-hidden=\"true\" fill=\"currentColor\" fill-rule=\"evenodd\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M24.189 6.442V2.671l-4.535 2.383V4.91c.002-1.505-1.078-2.411-2.638-2.411H2.64C.993 2.5 0 3.407 0 4.91V8.72L6.354 12 0 15.316v3.8C0 20.595 1 21.5 2.64 21.5h14.373c1.56 0 2.639-.907 2.639-2.382v-.197l4.536 2.409v-3.828L13.64 12 24.19 6.443zM9.982 13.873l7.797 4.083H2.157l7.825-4.083zm7.741-7.828l-7.742 4.057-7.825-4.057h15.567z\"></path></svg>", "manus": "<svg aria-hidden=\"true\" fill=\"currentColor\" fill-rule=\"evenodd\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M8.047 1.163A.936.936 0 119.863.709c.063.256.132.508.2.76l.005.016c.158.58.315 1.16.416 1.771a.936.936 0 11-1.847.305c-.085-.517-.203-.949-.346-1.473v-.002c-.075-.274-.157-.573-.244-.923zM3.67 2.753a.936.936 0 00.428 1.252c.667.327 1.245.65 1.818 1.295a.936.936 0 001.4-1.242C6.5 3.138 5.66 2.687 4.922 2.325a.936.936 0 00-1.252.428z\"></path><path clip-rule=\"evenodd\" d=\"M15.672 21.284c-.17-.036-.356-.075-.546-.117-.7-.152-1.65-.365-2.097-.513l-.033-.011-.032-.012c-.198-.074-.534-.156-1.09-.283l-.103-.023c-.48-.11-1.07-.244-1.63-.413-.578-.176-1.294-.437-1.903-.862-.638-.446-1.364-1.232-1.404-2.412a5.024 5.024 0 01.009-.51 2.716 2.716 0 01-.65-1.24 2.632 2.632 0 01.03-1.275c.083-.317.21-.594.316-.8.036-.07.073-.14.11-.206-.35-.111-.747-.248-1.133-.412-.503-.215-1.218-.57-1.752-1.141a2.798 2.798 0 01-.71-1.327 2.55 2.55 0 01.226-1.68c.604-1.208 1.757-1.635 2.782-1.672.926-.033 1.912.226 2.795.536.804.282 1.955.807 2.933 1.264.322-.529.747-1.126 1.149-1.608l.08-.095.092-.084a3.43 3.43 0 012.06-.887 3.559 3.559 0 011.059.08l.036.008.023.007h.003l.002.001s.002 0-.477 1.786l.479-1.786.208.058.19.102c.964.516 1.238 1.406 1.31 1.876a2.9 2.9 0 01-.008.903l-.003.018v.005l-1.858-.37 1.857.371-.01.054-.3 1.19c-.058.292-.065.459-.062.547a.286.286 0 00.016.107v.001c.013.03.043.095.154.263.043.066.088.131.144.214l.058.084c.08.118.174.257.274.412.623.97.684 1.902.68 2.499v.026l.238.078.103.032.153.049c.076.024.173.056.267.09.11-.202.407-.636.945-.636.702 0 .99.987.99.987.275 1.838-.98 8.013-2.794 9.164-1.386.88-2.413-.427-3.176-2.437zM8.72 12.868c.118-.119.47-.37 1.136-.445a4.337 4.337 0 012.228.365c.623.276 1.053.908 1.233 1.667.088.371.104.731.066 1.025-.04.31-.128.465-.169.511-.05.058-.228.157-.721.053a3.417 3.417 0 01-.764-.266l-.006-.003a.936.936 0 00-.861 1.662h.001l.003.002.008.004.024.012a4.888 4.888 0 00.34.152c.215.086.52.194.866.267.615.13 1.75.23 2.52-.652.37-.424.548-.98.615-1.501a4.789 4.789 0 00-.1-1.697c-.268-1.128-.976-2.362-2.297-2.948a6.208 6.208 0 00-3.195-.513c-.619.07-1.211.242-1.69.504l-.02-.006h-.004c-1.183-.338-3.536-1.01-2.956-2.17.44-.88 1.643-.807 3.275-.234.663.232 1.584.647 2.453 1.051.27.125.534.25.784.367l.974.454c.693-.832.962-1.29 1.2-1.695.163-.278.312-.53.573-.862l.025-.032a9.902 9.902 0 01.146-.18.895.895 0 01.02-.017c.642-.567 1.389-.36 1.389-.36.427.228.318.806.318.806l-.296 1.178c-.284 1.386.03 1.845.547 2.6.09.133.188.275.29.433.412.643.392 1.26.377 1.765-.01.324-.019.602.09.809.224.425 1.06.69 1.61.862.132.042.247.078.333.11l.059.023c-.078.24-.148.489-.218.737-.313 1.103-.623 2.202-1.55 2.53-.632.225-1.263.214-1.71.156-.786-.17-1.716-.379-2.066-.495-.363-.135-.871-.25-1.424-.377-1.316-.3-2.883-.656-3.331-1.462a.975.975 0 01-.125-.447c-.026-.74.234-1.404.234-1.404s-.403.002-.685-.27a.853.853 0 01-.238-.431c-.03-.13-.042-.28-.025-.44.008 0 .012-.008.012-.028 0-.234.234-.702.702-1.17z\"></path><path d=\"M14.077.604a.936.936 0 01.315 1.285c-.355.584-.561 1.181-.786 2.081a.936.936 0 11-1.816-.454c.243-.971.504-1.778 1.002-2.598a.936.936 0 011.285-.314z\"></path></svg>", "supabase": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path fill=\"#3FCF8E\" d=\"M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z\"/></svg>"};
+const SK={"claude": [["Written", "Image_Upload_Icon", "Teaching", "Project", "activities_on", "Checkmark"], ["Diamond", "Community", "Tasks", "Review", "1_Module", "Presentation"]], "cinema": [["Written", "Preparation", "Video_Upload_Icon", "Feedback", "lessons_on", "Points"], ["Diamond", "Presentation", "Coin", "Wallet", "Participants", "Achievments"]]};
+const SI={"claude": ["Written", "Image_Upload_Icon", "Project", "activities_on", "Preparation", "Help_Desk", "Checkmark", "process_on", "Teaching", "Project", "Tasks", "Community", "Default_Avatar", "activities_on", "Help_Desk", "process_on", "Diamond", "Image_Upload_Icon", "1_Module", "Teaching", "activities_on", "Inprogress", "Checkmark", "Achievments"], "cinema": ["Written", "Coin", "Image_Upload_Icon", "Video_Upload_Icon", "Default_Avatar", "lesson2", "Teaching", "Feedback", "Recap", "Feedback", "lessons_on", "Presentation", "Participants", "lesson2", "Project", "custom_typography", "Image_Upload_Icon", "Points", "process_on", "Challenge_up", "Objection", "Schedule", "Inprogress", "Achievments"]};
+const CAPC=[{"en": "Turn a client brief into a PRD", "ar": "حوّل متطلبات العميل إلى وثيقة منتج"}, {"en": "Wireframes, prototypes and Figma handoff", "ar": "تصميمات مبدئية ونماذج أولية وتسليم Figma"}, {"en": "Set up the project and Git", "ar": "تجهيز المشروع وGit"}, {"en": "Build feature by feature", "ar": "البناء خاصية بخاصية"}, {"en": "Add logic and a Supabase database", "ar": "إضافة المنطق وقاعدة بيانات Supabase"}, {"en": "Find bugs and AI hallucinations", "ar": "اكتشاف الأخطاء وهلوسات الذكاء الاصطناعي"}, {"en": "Protect data and test quality", "ar": "حماية البيانات واختبار الجودة"}, {"en": "Deploy and hand off to the client", "ar": "النشر والتسليم للعميل"}, {"en": "Map how a real app works", "ar": "افهم كيف يعمل تطبيق حقيقي"}, {"en": "Model the database and ERD", "ar": "تصميم قاعدة البيانات ومخطط العلاقات"}, {"en": "SQL, CRUD and performance", "ar": "SQL وCRUD والأداء"}, {"en": "Connect APIs and Gemini", "ar": "ربط الـAPI وGemini"}, {"en": "Sign-in, roles and permissions", "ar": "تسجيل الدخول والأدوار والصلاحيات"}, {"en": "Business rules, Skills and MCP", "ar": "قواعد العمل وSkills وMCP"}, {"en": "Security audit and integration tests", "ar": "تدقيق أمني واختبارات تكامل"}, {"en": "CI/CD, launch and portfolio", "ar": "CI/CD والإطلاق ومعرض الأعمال"}, {"en": "Validate your startup idea", "ar": "تحقق من فكرة شركتك الناشئة"}, {"en": "Architecture and UI in Google Stitch", "ar": "المعمارية والواجهة في Google Stitch"}, {"en": "CLAUDE.md, specs and branches", "ar": "CLAUDE.md والمواصفات والفروع"}, {"en": "Build Skills and subagents", "ar": "بناء Skills ووكلاء فرعيين"}, {"en": "Smart integrations through MCP", "ar": "تكاملات ذكية عبر MCP"}, {"en": "Automate and test end to end", "ar": "الأتمتة والاختبار الشامل"}, {"en": "Threat model and production checks", "ar": "نمذجة التهديدات وفحوص الإنتاج"}, {"en": "Launch and face the jury", "ar": "الإطلاق والوقوف أمام لجنة التحكيم"}];
+const CINCAP=[{en:"PULSE headphones ad, then the Al Ahly club trailer · tap 🔊 for sound",ar:"إعلان سماعات PULSE ثم تريلر النادي الأهلي · اضغط 🔊 للصوت"},{en:"“5% Left” · full episode 1 · tap 🔊 for sound",ar:"“5% Left” · الحلقة 1 كاملة · اضغط 🔊 للصوت"},{en:"KOVA smart bottle · campaign ad · tap 🔊 for sound",ar:"زجاجة KOVA الذكية · إعلان الحملة · اضغط 🔊 للصوت"}];
+let lang="en",qi=0,score=0,picks=[],lvl=0;
+try{lang=localStorage.getItem("is-lang")||"en"}catch(e){}
+const app=document.getElementById("app");
+const L=o=>o==null?"":(typeof o==="string"?o:(o[lang]??o.en));
+const t=k=>T[lang][k];
+const arw='<svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+function home(){
+ const cards=["claude","cinema"].map(k=>{const c=C[k];return `<article class="card track">
+  <img class="ill" src="${c.ill}" alt="">
+  <span class="tag">${L(c.tag)}</span><h3>${L(c.name)}</h3>
+  <div><p class="sub">${L(c.sub)}</p>
+  <div class="lvls">${c.levels.map((l,i)=>`<div class="lv"><i>${t("level")} ${i+1}</i><span>${L(l.r)}</span></div>`).join("")}</div>
+  <div class="chips">${c.stats[lang].slice(0,3).map(s=>`<span class="chip">${s}</span>`).join("")}</div></div>
+  <a class="btn b-blue" href="#${c.hash}">${t("open")} ${arw}</a></article>`}).join("");
+ const tools=["claude","cinema"].map(k=>{const c=C[k],x=c.tool;return `<article class="card tool">
+  <div class="logos">${x.logos.map(([k,n])=>`<figure class="lg"><span>${LG[k]}</span><figcaption>${n}</figcaption></figure>`).join("")}</div><div><small class="tag" style="color:${c.color};font-weight:600;font-size:13px">${L(c.name)}</small><h3>${x.name}</h3></div>
+  <p>${L(x.d)}</p><ul>${x.b[lang].map(b=>`<li>${b}</li>`).join("")}</ul>
+  <p class="bf"><b>${t("bestfor")}:</b> ${L(x.bf)}</p></article>`}).join("");
+ const meth=["claude","cinema"].map(k=>{const c=C[k],m=c.meth[lang];return `<div class="mrow"><h3><img src="${c.ill}" alt="" width="28" height="28">${L(c.name)}</h3>
+  <div class="mbar"><div class="mseg m1"><b>20%</b><span>${m[0]}</span></div><div class="mseg m2"><b>60%</b><span>${m[1]}</span></div><div class="mseg m3"><b>20%</b><span>${m[2]}</span></div></div></div>`}).join("");
+ return `<section class="hero"><div class="wrap">
+  <div><span class="eb">${t("eb")}</span>
+   <h1>${t("h1a")} <span class="hl">${t("h1b")}</span></h1>
+   <p class="lead">${t("lead")}</p>
+   <div class="opts"><div class="opt"><b>${t("o1t")}</b><span>${t("o1d")}</span></div><div class="opt star"><b>${t("o2t")}</b><span>${t("o2d")}</span></div></div>
+   <div class="ctas"><button class="btn b-orange" data-go="quiz">${t("play")} ${arw}</button><button class="btn b-ghost" data-go="courses">${t("see")}</button></div>
+  </div>
+  <div class="map" aria-hidden="true">
+   <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M18 22 C 55 10, 92 20, 82 45 S 30 60, 30 82" fill="none" stroke="#FFD700" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 4.2" vector-effect="non-scaling-stroke" style="stroke-width:7px"/></svg>
+   <div class="stop s1"><div class="disc"><img src="assets/Design_Your_App_UI.svg" alt=""></div><small>${t("stops")[0]}</small></div>
+   <div class="stop s2"><div class="disc"><img src="assets/Friendly_Robot.svg" alt=""></div><small>${t("stops")[1]}</small></div>
+   <div class="stop s3"><div class="disc"><img src="assets/Final_Cinematic_Render.svg" alt=""></div><small>${t("stops")[2]}</small></div>
+  </div></div></section>
+
+ <section class="band alt" id="quiz"><div class="wrap"><div class="quiz">
+  <div class="sh" style="margin-inline:auto;text-align:center;justify-items:center"><span class="lbl">${t("qlbl")}</span><h2>${t("qh")}</h2><p>${t("qp")}</p></div>
+  <div class="card" id="quizBox"></div></div></div></section>
+
+ <section class="band"><div class="wrap">
+  <div class="sh"><span class="lbl">${t("mlbl")}</span><h2>${t("mh")}</h2><p>${t("mp")}</p></div>
+  <div class="meth">${meth}</div>
+  <div class="mnote">${t("mn").map(([a,b])=>`<span><b>${a}:</b> ${b}</span>`).join("")}</div>
+ </div></section>
+
+ <section class="band alt" id="courses"><div class="wrap">
+  <div class="sh"><span class="lbl">${t("tlbl")}</span><h2>${t("th")}</h2><p>${t("tp")}</p></div>
+  <div class="grid2">${cards}</div></div></section>
+
+ <section class="band"><div class="wrap">
+  <div class="sh"><span class="lbl">${t("flbl")}</span><h2>${t("fh")}</h2><p>${t("fp")}</p></div>
+  <div class="grid2">${tools}</div></div></section>
+
+ <section class="band" style="padding-top:0"><div class="wrap"><div class="cta">
+  <div><h2>${t("ch")}</h2><p>${t("cp")}</p>
+  <div class="ctas"><a class="btn b-orange" href="#${C.claude.hash}">${L(C.claude.name)}</a><a class="btn b-ghost" href="#${C.cinema.hash}">${L(C.cinema.name)}</a></div></div>
+  <img src="assets/Deploying_Backend_Apps_Local_VPS_or_Render.svg" alt=""></div></div></section>`;
+}
+
+function quiz(){
+ const box=document.getElementById("quizBox");if(!box)return;
+ if(qi<Q.length){const q=Q[qi];
+  box.innerHTML=`<div class="qmeta">${t("qof")(qi+1,Q.length)}</div><div class="qbar"><i style="width:${(qi/Q.length)*100}%"></i></div>
+  <p class="qq">${L(q)}</p><div class="ans"><button data-a="cinema"><span class="k">A</span>${L(q.a)}</button><button data-a="claude"><span class="k">B</span>${L(q.b)}</button></div>
+  ${qi>0?`<button class="qback" data-back>← ${lang==="ar"?"السابق":"Back"}</button>`:""}`;
+ }else{const k=picks.filter(p=>p==="claude").length>=2?"claude":"cinema",c=C[k];
+  box.innerHTML=`<div class="qbar"><i style="width:100%"></i></div><div class="res"><img src="${c.ill}" alt="">
+  <div><span class="lbl">${t("rlbl")}</span><h3>${L(c.name)}</h3><p>${L(c.sub)} ${t("both")}</p>
+  <div class="ctas"><a class="btn b-blue" href="#${c.hash}">${t("open")} ${arw}</a><button class="btn b-line" data-again>${t("again")}</button></div></div></div>`;}
+}
+
+function course(k){
+ const c=C[k],o=C[k==="claude"?"cinema":"claude"],m=c.meth[lang],lv=c.levels[lvl];
+ const tools=c.tools.map(([k,n,d])=>`<div class="tl"><span class="tlg">${LG[k]}</span><b>${n}</b><span>${L(d)}</span></div>`).join("");
+ const conc=c.concepts.map(([h,d])=>`<div class="cc"><b>${L(h)}</b><span>${L(d)}</span></div>`).join("");
+ const sk=(key,ic)=>`<div class="card sk"><h3><img src="assets/${ic}.svg" alt="">${t(key)}</h3><ul>${c.skills[key][lang].map((s,i)=>`<li><img src="assets/${SK[k][key==="tech"?0:1][i]}.svg" alt="">${s}</li>`).join("")}</ul></div>`;
+ const road=c.levels.map((l,i)=>`<button role="tab" aria-selected="${i===lvl}" data-lvl="${i}"><small>${t("level")} ${i+1} · ${lang==="ar"?"الحصص":"Sessions"} ${i*8+1}–${i*8+8}</small><b>${L(l.r)}</b></button>`).join("");
+ const p=lv.p;
+ const media=p.media?`<div class="pm ${p.media.length>1?"two":""} ${p.media[0][2]}">${p.media.map(([src,cap,kind])=>`<figure class="${kind}"><div class="fr">${kind==="web"?`<i class="dots"><b></b><b></b><b></b></i>`:""}<img src="${src}" alt="${L(cap)}" loading="lazy"></div><figcaption>${L(cap)}</figcaption></figure>`).join("")}</div>`:"";
+ const proj=`<div class="card proj">${media}<span style="font-weight:600;font-size:14px;opacity:.9">${t("project")}</span><h3>${L(p.h)}</h3><p>${L(p.d)}</p>
+  ${p.items?`<div class="pl">${p.items.map(([a,b])=>`<div class="pi"><b>${L(a)}</b>${L(b)}</div>`).join("")}</div>`:""}
+  ${p.link?`<a href="${p.link}" target="_blank" rel="noopener">${t("live")}: ${p.link.replace("https://","")} ↗</a>`:""}</div>`;
+ const sess=lv.s.map((x,i)=>{const n=lvl*8+i;return `<li class="ti ${i%2?"r":"l"}"><span class="node">${n+1}</span><div class="box"><img src="assets/${SI[k][n]}.svg" alt=""><div><h4>${L(x[0])}</h4><p>${k==="claude"?L(CAPC[n]):L(x[3])}</p></div></div></li>`}).join("");
+ return `<section class="chero wide"><div class="wrap"><div>
+  <div class="crumb"><button data-home>${t("home")}</button><span>${t("cmeta")} · ${L(c.tag).split(" · ")[1]}</span></div>
+  <h1>${L(c.name)}</h1><p class="sub">${L(c.sub)}</p><p class="intro">${L(c.intro)}</p>
+  <div class="stats">${c.stats[lang].map(s=>`<span>${s}</span>`).join("")}</div></div>
+  ${k==="claude"?`<div class="shot"><i class="dots"><b></b><b></b><b></b></i><span class="url">fooddash-blond.vercel.app</span><img src="assets/fooddash-hero.png" alt="FoodDash app built by students in Level 2"></div>`:`<div class="shot film"><div class="pl"><video src="assets/ahly-loop.mp4" poster="assets/ahly-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Al Ahly club trailer made by students in Level 1"></video></div><span class="cap2">${lang==="ar"?"م1 · تريلر النادي الأهلي":"L1 · Al Ahly club trailer"}</span></div>`}</div></section>
+
+ <section class="band"><div class="wrap"><div class="sh"><span class="lbl">${t("tools")}</span><h2>${lang==="ar"?"عدّة العمل":"The toolkit"}</h2><p>${lang==="ar"?"الأدوات الأساسية التي يتقنها الطلاب خلال الكورس.":"The core tools students master across the course."}</p></div><div class="tools">${tools}</div></div></section>
+
+ <section class="band alt"><div class="wrap"><div class="sh"><span class="lbl">${t("methH")}</span><h2>20 / 60 / 20</h2><p>${t("mp")}</p></div>
+  <div class="mbar"><div class="mseg m1"><b>20%</b><span>${m[0]}</span></div><div class="mseg m2"><b>60%</b><span>${m[1]}</span></div><div class="mseg m3"><b>20%</b><span>${m[2]}</span></div></div></div></section>
+
+ <section class="band"><div class="wrap"><div class="sh"><span class="lbl">${t("concH")}</span><h2>${lang==="ar"?"ما الذي سيفهمه الطالب بعمق":"What students come to understand"}</h2></div><div class="concepts">${conc}</div></div></section>
+
+ <section class="band alt"><div class="wrap"><div class="sh"><span class="lbl">${t("skH")}</span><h2>${lang==="ar"?"12 مهارة تبقى معهم":"Twelve skills that stay with them"}</h2></div><div class="skills">${sk("tech","Tasks")}${sk("soft","Presentation")}</div></div></section>
+
+ <section class="band" id="road"><div class="wrap"><div class="sh"><span class="lbl">${t("roadL")}</span><h2>${t("roadH")}</h2><p>${t("roadP")}</p></div>
+  <div class="road" role="tablist">${road}</div>
+  <ol class="tline">${sess}<li class="tend">${lvl<2?`<button data-lvl="${lvl+1}">${lang==="ar"?"التالي: المستوى ":"Next: Level "}${lvl+2} ${arw}</button>`:`<span>${t("capK")} ↓</span>`}</li></ol></div></section>
+
+ ${(()=>{const l=c.levels[lvl];return `<section class="band" style="padding-top:0" id="deliv"><div class="wrap"><div class="capx">
+  <div class="capxt" role="tablist">${c.levels.map((x,i)=>`<button role="tab" aria-selected="${i===lvl}" data-lvl="${i}">${t("level")} ${i+1}</button>`).join("")}</div>
+  <article class="cl one">${k==="claude"?`<div class="fr"><i class="dots"><b></b><b></b><b></b></i><img src="assets/${["shopease-v1","fooddash","shopease-v2"][lvl]}.webp" alt="${L(l.p.h)}"></div>`:`<div class="fr film ${lvl>0?"tallf":""}"><div class="pl">${true?`<video src="assets/${["cin-l1","five-left-ep1","kova-ad"][lvl]}.mp4" poster="assets/${["cin-l1-poster","ep1-poster","kova-poster"][lvl]}.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="${L(l.p.h)}"></video>`:`<img src="assets/cin-l3.webp" alt="${L(l.p.h)}"><span class="play">▶</span><i class="bar"><b></b></i>`}</div><small>${L(CINCAP[lvl])}</small></div>`}
+   <div class="clb"><span class="lvb">${t("project")} · ${t("level")} ${lvl+1} · ${L(l.r)}</span><h3>${L(l.p.h)}</h3><p>${L(l.p.d)}</p>
+   ${l.p.items?`<div class="pis">${l.p.items.map(([a,b])=>`<div><b>${L(a)}</b><span>${L(b)}</span></div>`).join("")}</div>`:""}
+   ${l.p.link?`<a class="btn b-blue" href="${l.p.link}" target="_blank" rel="noopener">${t("live")} ↗</a>`:""}</div></article></div></div></section>`})()}
+
+ <section class="band alt"><div class="wrap other"><div><span class="lbl">${t("otherH")}</span><h2 style="margin-top:12px">${L(o.name)}</h2><p style="color:var(--mute);margin-top:8px;max-width:640px">${L(o.sub)}</p></div>
+  <a class="btn b-blue" href="#${o.hash}">${t("open")} ${arw}</a></div></section>`;
+}
+
+function view(){const h=location.hash.slice(1);return h===C.claude.hash?"claude":h===C.cinema.hash?"cinema":"home"}
+let last="";
+function render(keep){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.getElementById("langBtn").textContent=t("lang");document.getElementById("navCourses").textContent=t("courses");document.getElementById("footTxt").textContent=t("foot");
+ const v=view();
+ document.title=v==="home"?(lang==="ar"?"خريطة آي سكول للذكاء الاصطناعي":"iSchool AI Roadmap"):L(C[v].name)+" · iSchool";
+ const y=scrollY;app.innerHTML=v==="home"?home():course(v);quiz();
+ if(keep)scrollTo(0,y);else if(v!==last)scrollTo(0,0);last=v;
+}
+function goSec(id){const run=()=>document.getElementById(id)?.scrollIntoView({behavior:"smooth"});if(view()!=="home"){history.pushState(null,"",location.pathname+location.search+"#home");render();setTimeout(run,60)}else run()}
+
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g){goSec(g.dataset.go);return}
+ if(e.target.closest("[data-home]")){location.hash="home";return}
+ const a=e.target.closest("[data-a]");if(a){picks[qi]=a.dataset.a;qi++;quiz();return}
+ if(e.target.closest("[data-back]")){qi=Math.max(0,qi-1);quiz();return}
+ if(e.target.closest("[data-again]")){qi=0;picks=[];quiz();return}
+ const l=e.target.closest("[data-lvl]");if(l){lvl=+l.dataset.lvl;render(true);return}
+});
+document.getElementById("langBtn").addEventListener("click",()=>{lang=lang==="en"?"ar":"en";try{localStorage.setItem("is-lang",lang)}catch(e){}render(true)});
+addEventListener("hashchange",()=>{lvl=0;render()});
+render();
+}
+</script>
+</body>
+</html>
