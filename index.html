@@ -18,7 +18,7 @@
 --bg:light-dark(#FFFFFF,#0E1838);--alt:light-dark(#F7FAFF,#131F45);--card:light-dark(#FFFFFF,#1A2752);--ink:light-dark(#1F2A55,#EEF4FF);--mute:light-dark(#597587,#A9BDD6);--line:light-dark(#E6EDF1,#2A3A6B);--chip:light-dark(#EAF3FF,#22336A)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;scroll-behavior:smooth}
+html{scroll-padding-top:80px;scroll-behavior:smooth;scrollbar-color:var(--blue) var(--alt)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Somar Rounded","Tajawal",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
 h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}p{margin:0}
@@ -70,9 +70,9 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 <style>
 .foot{background:var(--deep);color:#fff;padding:40px max(5vw,16px)}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
-.foot img{height:30px;display:block}.foot p{opacity:.8;font-size:14px}
+.foot img{height:30px;display:block}.fnav{display:flex;flex-wrap:wrap;gap:4px 18px}.fnav a{color:#fff;opacity:.85;text-decoration:none;font-size:14px;font-weight:500;padding:10px 0}.fnav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}.foot p{opacity:.8;font-size:14px}
 </style>
-<footer class="foot"><div class="wrap"><img src="assets/iSchool_Logo_W.svg" alt="iSchool"><p id="footTxt">© 2026 iSchool · AI Courses Roadmap</p></div></footer>
+<footer class="foot"><div class="wrap"><img src="assets/iSchool_Logo_W.svg" alt="iSchool"><nav class="fnav" id="fnav" aria-label="Footer"></nav><p id="footTxt">© 2026 iSchool · AI Courses Roadmap</p></div></footer>
 
 <style>
 /* hero */
@@ -139,7 +139,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 .track .sub{color:var(--mute);padding-inline-end:110px}
 .lvls{display:grid;gap:10px;margin:6px 0}
 .lv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;font-size:15px}
-.lv i{font-style:normal;font-weight:600;font-size:12px;background:var(--blue);color:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap;margin-top:2px}
+.lv i{font-style:normal;font-weight:600;font-size:13px;background:var(--blue);color:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap;margin-top:2px}
 .lv:nth-child(2) i{background:var(--sky)}.lv:nth-child(3) i{background:var(--orange)}
 .tool{display:grid;gap:14px}
 .tool .logos{display:flex;flex-wrap:wrap;gap:12px}
@@ -196,11 +196,11 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 .ss{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:10px;align-content:start}
 .ss .n{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .ss .n b{width:44px;height:44px;border-radius:14px;background:var(--chip);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:16px}
-.ss .n em{font-style:normal;font-size:12px;font-weight:600;color:var(--orange);text-align:end}
+.ss .n em{font-style:normal;font-size:13px;font-weight:600;color:var(--orange);text-align:end}
 .ss h4{margin:0;font-size:17px;font-weight:600;line-height:1.3}
 .ss p{font-size:15px;color:var(--mute)}
 .ss .out{font-size:14px;background:var(--alt);border-radius:12px;padding:8px 12px}.ss .out b{font-weight:600;color:var(--blue)}
-.ss .chips .chip{font-size:12px;padding:4px 10px}
+.ss .chips .chip{font-size:13px;padding:4px 10px}
 .cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:28px;align-items:center;background:var(--navy);color:#fff;border-radius:32px;padding:clamp(26px,4vw,48px)}
 :root[data-theme=dark] .cap{background:#22336A}
 .cap .k{color:var(--yellow);font-weight:600;font-size:14px}.cap h2{margin:8px 0 12px}.cap p{opacity:.9}
@@ -232,7 +232,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 @media(max-width:760px){.tline::before{inset-inline-start:21px}.ti{grid-template-columns:46px minmax(0,1fr);gap:12px}.ti .node{grid-column:1}.ti.l .box,.ti.r .box{grid-column:2}.tend{justify-items:start}}
 .chero.wide .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
 .shot{position:relative;background:#fff;border-radius:18px;padding-top:34px;overflow:hidden;box-shadow:0 14px 0 var(--deep),0 30px 60px rgba(4,63,173,.35);transform:rotate(-1.2deg)}
-.shot .dots{top:12px;inset-inline-start:14px}.shot .url{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:12px;color:#597587;background:#F1F5F9;border-radius:999px;padding:2px 14px;direction:ltr;white-space:nowrap}@media(max-width:480px){.shot .url{display:none}}
+.shot .dots{top:12px;inset-inline-start:14px}.shot .url{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:13px;color:#597587;background:#F1F5F9;border-radius:999px;padding:2px 14px;direction:ltr;white-space:nowrap}@media(max-width:480px){.shot .url{display:none}}
 .shot img{display:block;width:100%;height:auto}
 @media(max-width:760px){.chero.wide .wrap{grid-template-columns:1fr}.shot{transform:none}}
 .capx{background:var(--navy);color:#fff;border-radius:32px;padding:clamp(24px,4vw,48px);display:grid;gap:28px}
@@ -243,7 +243,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 .cl .fr{position:relative;padding-top:20px;background:#F1F5F9;border-bottom:1px solid #E6EDF1}.cl .dots{top:6px}.cl .fr img{display:block;width:100%;height:auto}
 .clb{padding:18px 20px 22px;display:grid;gap:8px;align-content:start}
 .lvb{font-size:13px;font-weight:600;color:var(--orange)}.cl h3{font-size:19px}.cl p{font-size:14.5px;color:#597587;line-height:1.5}
-.cl .chip{background:#EAF3FF;color:var(--navy);font-size:12px}.cl a{color:var(--blue);font-weight:600;font-size:14px;margin-top:4px}
+.cl .chip{background:#EAF3FF;color:var(--navy);font-size:13px}.cl a{color:var(--blue);font-weight:600;font-size:14px;margin-top:4px}
 @media(max-width:900px){.capxg{grid-template-columns:1fr}}
 .capxt{display:flex;flex-wrap:wrap;gap:8px}.capxt button{min-height:44px;padding:8px 20px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:600}
 .capxt button[aria-selected=true]{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
@@ -348,7 +348,7 @@ body.pdfm{background:#fff}body.pdfm .top,body.pdfm .foot{display:none}
 .crlv li::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--yellow);transform-origin:left;animation:fill .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*180ms + 150ms)}
 [dir=rtl] .crlv li::before{transform-origin:right}
 .crlv li:nth-child(2)::before{background:var(--sky)}.crlv li:nth-child(3)::before{background:var(--orange)}
-.crlv span{display:block;font-size:12px;font-weight:600;color:#fff;opacity:.8}.crlv b{display:block;color:#fff;font-weight:600;margin:2px 0}
+.crlv span{display:block;font-size:13px;font-weight:600;color:#fff;opacity:.8}.crlv b{display:block;color:#fff;font-weight:600;margin:2px 0}
 @keyframes lvin{from{opacity:.25}to{opacity:1}}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .crpause{margin-top:14px;background:none;border:0;color:rgba(255,255,255,.8);font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0}
 .crstage{position:relative;display:grid;min-height:clamp(300px,34vw,470px);align-items:center;justify-items:center}
@@ -381,7 +381,7 @@ body.pdfm{background:#fff}body.pdfm .top,body.pdfm .foot{display:none}
 @media(max-width:860px){.crpin{justify-content:flex-start;padding-top:16px}.crm .crmf{max-height:34svh}.crm.web .crmf{width:auto;max-width:100%}.crm.web .crmf img{max-height:calc(34svh - 24px);width:auto;max-width:100%}.crm.film .crmf{width:min(100%,calc(34svh*16/9))}.crm.tall .crmf{height:34svh}.crtx h1{font-size:clamp(28px,8vw,40px)}.crpre{font-size:16px}.crd{font-size:15.5px}.crtg{margin-bottom:14px}.crtg button{min-height:38px;font-size:13px;padding:6px 12px}.crdots{margin-top:10px}.crhint{bottom:10px}}
 @media(prefers-reduced-motion:reduce){.crhint svg{animation:none}}
 .crdots{display:flex;gap:8px;margin-top:clamp(22px,3vw,36px)}
-.crdots button{border:0;background:none;padding:14px 0;min-width:44px;cursor:pointer}
+.crdots button{border:0;background:none;padding:19px 0;min-width:44px;min-height:44px;cursor:pointer}
 .crdots i{display:block;height:5px;width:34px;border-radius:5px;background:rgba(255,255,255,.35);position:relative;overflow:hidden;transition:width .4s cubic-bezier(.16,1,.3,1)}
 .crdots [aria-selected=true] i{width:64px;background:rgba(255,255,255,.35)}
 .crdots [aria-selected=true] i::after{content:"";position:absolute;inset:0;background:var(--yellow);transform-origin:left;animation:fill 6.5s linear both}
@@ -488,20 +488,22 @@ body.pdfm{background:#fff}body.pdfm .top,body.pdfm .foot{display:none}
 @media(prefers-reduced-motion:reduce){.wrow{transform:none}.wtrack{animation:none}.wrow{overflow-x:auto}}
 .aw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;margin-top:22px;align-items:start}
 .alist{display:grid;gap:8px}
-.alist button{text-align:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;color:var(--ink);display:grid;gap:3px;min-height:44px;transition:border-color .2s,background .2s}
+.alist button{text-align:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;color:var(--ink);display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;min-height:44px;transition:border-color .2s,background .2s}
+.alist img{grid-row:span 2;width:44px;height:44px;padding:7px;border-radius:12px;background:var(--alt);transition:transform .25s cubic-bezier(.16,1,.3,1),background .2s}
+.alist button[aria-selected=true] img{background:#fff;transform:scale(1.06)}
 .alist b{font-weight:600;font-size:15px}.alist span{color:var(--mute);font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .alist button:hover{border-color:color-mix(in oklab,var(--blue) 40%,var(--line))}
 .alist button[aria-selected=true]{border-color:var(--blue);background:var(--chip)}
 .athread{background:var(--alt);border-radius:24px;padding:22px;display:grid;gap:12px;align-content:start;min-height:360px}
 .bub{max-width:85%;padding:12px 16px;border-radius:20px;font-size:16px;line-height:1.5;animation:bin .35s cubic-bezier(.16,1,.3,1) both}
-.bub small{display:block;font-size:12px;font-weight:600;opacity:.75;margin-bottom:2px}
+.bub small{display:block;font-size:13px;font-weight:600;opacity:.75;margin-bottom:2px}
 .bub.in{background:var(--card);border:1px solid var(--line);border-end-start-radius:6px;justify-self:start}
 .bub.outb{background:var(--blue);color:#fff;border-end-end-radius:6px;justify-self:end}
 .typing{justify-self:end;background:var(--blue);display:flex;gap:5px;padding:14px 16px}.typing i{width:7px;height:7px;border-radius:50%;background:#fff;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,100%{opacity:.3}50%{opacity:1}}
 @keyframes bin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .deliv{justify-self:end;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;max-width:85%;animation:bin .35s .12s cubic-bezier(.16,1,.3,1) both}
-.deliv img{width:120px;height:72px;object-fit:cover;border-radius:10px;flex:none}.deliv span{display:block;font-size:12px;color:var(--mute)}.deliv b{font-size:14px;font-weight:600;line-height:1.3}
+.deliv img{width:120px;height:72px;object-fit:cover;border-radius:10px;flex:none}.deliv span{display:block;font-size:13px;color:var(--mute)}.deliv b{font-size:14px;font-weight:600;line-height:1.3}
 @media(max-width:860px){.aw{grid-template-columns:1fr}.athread{min-height:300px}}
 .cre{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:start}
 .cre p{font-size:16.5px;color:var(--mute);margin-bottom:10px;max-width:62ch}.cre p b{color:var(--ink);font-weight:600}.cre .btn{margin-top:10px}
@@ -705,7 +707,7 @@ function home(){
  const meth=["claude","cinema"].map(k=>{const c=C[k],m=c.meth[lang];return `<div class="mrow"><h3><img src="${c.ill}" alt="" width="28" height="28">${L(c.name)}</h3>
   <div class="mbar"><div class="mseg m1"><b>20%</b><span>${m[0]}</span></div><div class="mseg m2"><b>60%</b><span>${m[1]}</span></div><div class="mseg m3"><b>20%</b><span>${m[2]}</span></div></div></div>`}).join("");
  return `<section class="hero"><div class="wrap">
-  <div><span class="eb">${t("eb")}</span>
+  <div>
    <h1>${t("h1a")} <span class="hl">${t("h1b")}</span></h1>
    <p class="lead">${t("lead")}</p>
    <div class="opts"><div class="opt"><b>${t("o1t")}</b><span>${t("o1d")}</span></div><div class="opt star"><b>${t("o2t")}</b><span>${t("o2d")}</span></div></div>
@@ -719,21 +721,21 @@ function home(){
   </div></div></section>
 
  <section class="band alt" id="quiz"><div class="wrap"><div class="quiz">
-  <div class="sh" style="margin-inline:auto;text-align:center;justify-items:center"><span class="lbl">${t("qlbl")}</span><h2>${t("qh")}</h2><p>${t("qp")}</p></div>
+  <div class="sh" style="margin-inline:auto;text-align:center;justify-items:center"><h2>${t("qh")}</h2><p>${t("qp")}</p></div>
   <div class="card" id="quizBox"></div></div></div></section>
 
  <section class="band"><div class="wrap">
-  <div class="sh"><span class="lbl">${t("mlbl")}</span><h2>${t("mh")}</h2><p>${t("mp")}</p></div>
+  <div class="sh"><h2>${t("mh")}</h2><p>${t("mp")}</p></div>
   <div class="meth">${meth}</div>
   <div class="mnote">${t("mn").map(([a,b])=>`<span><b>${a}:</b> ${b}</span>`).join("")}</div>
  </div></section>
 
  <section class="band alt" id="courses"><div class="wrap">
-  <div class="sh"><span class="lbl">${t("tlbl")}</span><h2>${t("th")}</h2><p>${t("tp")}</p></div>
+  <div class="sh"><h2>${t("th")}</h2><p>${t("tp")}</p></div>
   <div class="grid2">${cards}</div></div></section>
 
  <section class="band"><div class="wrap">
-  <div class="sh"><span class="lbl">${t("flbl")}</span><h2>${t("fh")}</h2><p>${t("fp")}</p></div>
+  <div class="sh"><h2>${t("fh")}</h2><p>${t("fp")}</p></div>
   <div class="grid2">${tools}</div></div></section>
 
  <section class="band" style="padding-top:0"><div class="wrap"><div class="cta">
@@ -773,16 +775,16 @@ function course(k){
   ${(()=>{const f=`ischool-${c.hash}-roadmap-${lang}.pdf`,on=location.hostname.endsWith("github.io");return on?`<a class="btn b-orange pdfbtn" href="assets/pdf/${f}" download="${f}">`:`<a class="btn b-orange pdfbtn" href="https://ischool-courses.github.io/ai-roadmap/assets/pdf/${f}" target="_blank" rel="noopener">`})()}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>${lang==="ar"?"حمّل خريطة الكورس PDF":"Download roadmap (PDF)"}</a></div>
   ${k==="claude"?`<div class="shot"><i class="dots"><b></b><b></b><b></b></i><span class="url">fooddash-blond.vercel.app</span><img src="assets/fooddash-hero.png" alt="FoodDash app built by students in Level 2"></div>`:`<div class="shot film"><div class="pl"><video src="assets/ahly-loop.mp4" poster="assets/ahly-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Al Ahly club trailer made by students in Level 1"></video></div><span class="cap2">${lang==="ar"?"م1 · تريلر النادي الأهلي":"L1 · Al Ahly club trailer"}</span></div>`}</div></section>
 
- <section class="band"><div class="wrap"><div class="sh"><span class="lbl">${t("tools")}</span><h2>${lang==="ar"?"عدّة العمل":"The toolkit"}</h2><p>${lang==="ar"?"الأدوات الأساسية التي يتقنها الطلاب خلال الكورس.":"The core tools students master across the course."}</p></div><div class="tools">${tools}</div></div></section>
+ <section class="band"><div class="wrap"><div class="sh"><h2>${lang==="ar"?"عدّة العمل":"The toolkit"}</h2><p>${lang==="ar"?"الأدوات الأساسية التي يتقنها الطلاب خلال الكورس.":"The core tools students master across the course."}</p></div><div class="tools">${tools}</div></div></section>
 
- <section class="band alt"><div class="wrap"><div class="sh"><span class="lbl">${t("methH")}</span><h2>20 / 60 / 20</h2><p>${t("mp")}</p></div>
+ <section class="band alt"><div class="wrap"><div class="sh"><h2>${lang==="ar"?"المنهجية: 20 / 60 / 20":"The method: 20 / 60 / 20"}</h2><p>${t("mp")}</p></div>
   <div class="mbar"><div class="mseg m1"><b>20%</b><span>${m[0]}</span></div><div class="mseg m2"><b>60%</b><span>${m[1]}</span></div><div class="mseg m3"><b>20%</b><span>${m[2]}</span></div></div></div></section>
 
- <section class="band"><div class="wrap"><div class="sh"><span class="lbl">${t("concH")}</span><h2>${lang==="ar"?"ما الذي سيفهمه الطالب بعمق":"What students come to understand"}</h2></div><div class="concepts">${conc}</div></div></section>
+ <section class="band"><div class="wrap"><div class="sh"><h2>${lang==="ar"?"ما الذي سيفهمه الطالب بعمق":"What students come to understand"}</h2></div><div class="concepts">${conc}</div></div></section>
 
- <section class="band alt"><div class="wrap"><div class="sh"><span class="lbl">${t("skH")}</span><h2>${lang==="ar"?"12 مهارة تبقى معهم":"Twelve skills that stay with them"}</h2></div><div class="skills">${sk("tech","Tasks")}${sk("soft","Presentation")}</div></div></section>
+ <section class="band alt"><div class="wrap"><div class="sh"><h2>${lang==="ar"?"12 مهارة تبقى معهم":"Twelve skills that stay with them"}</h2></div><div class="skills">${sk("tech","Tasks")}${sk("soft","Presentation")}</div></div></section>
 
- <section class="band" id="road"><div class="wrap"><div class="sh"><span class="lbl">${t("roadL")}</span><h2>${t("roadH")}</h2><p>${t("roadP")}</p></div>
+ <section class="band" id="road"><div class="wrap"><div class="sh"><h2>${t("roadH")}</h2><p>${t("roadP")}</p></div>
   <div class="road" role="tablist">${road}</div>
   <ol class="tline">${sess}<li class="tend">${lvl<2?`<button data-lvl="${lvl+1}">${lang==="ar"?"التالي: المستوى ":"Next: Level "}${lvl+2} ${arw}</button>`:`<span>${t("capK")} ↓</span>`}</li></ol></div></section>
 
@@ -933,6 +935,7 @@ cinema:{pf:{en:"4 finished film projects",ar:"4 مشاريع أفلام مكتم
  [{en:"A promo trailer for a team, club or school event",ar:"تريلر ترويجي لفريق أو نادٍ أو فعالية مدرسية"},"ahly-poster.jpg","Google Flow · ElevenLabs",8,SITE+"assets/cin-l1.mp4"],
  [{en:"Feature videos for an app launch",ar:"فيديوهات خصائص لإطلاق تطبيق"},"@Presentation","Canva · CapCut",17,""]]}
 };
+const ASKIC={claude:["Coin","Schedule","Help_Desk","Feedback"],cinema:["Diamond","Achievments","Community","Presentation"]};
 let crK="claude",crI=0,crAsk=0,crAuto=true,crTimer=null;
 const sTitle=(k,n)=>L(C[k].levels[Math.floor((n-1)/8)].s[(n-1)%8][0]);
 function crMedia(m,cap){const [src,kind,link,poster]=m;const isV=src.endsWith(".mp4");
@@ -973,7 +976,7 @@ function careers(){
    <div class="prt">${ar?"الخدمات":"Services"}<small>${ar?"اضغط لرؤية مثال حقيقي":"Tap to see a real example"}</small></div>
    <ul class="gigs">${GIG[crK].items.map(([n,img,tools,sn,link])=>{const ic=img.startsWith("@");const inner=`<span class="gth ${ic?"ic":""}"><img src="assets/${ic?img.slice(1)+".svg":img}" alt="" loading="lazy"></span><span><h3>${L(n)}</h3><span class="gmeta"><span>${tools}</span><span>${ar?"تتعلمها في":"Learned in"} <b>${ar?"الحصة":"Session"} ${sn}</b></span></span></span>${link?`<span class="gview">${ar?"شاهد المثال":"See example"} ${arw}</span>`:""}`;return `<li class="gig">${link?`<a href="${link}" target="_blank" rel="noopener">${inner}</a>`:`<div>${inner}</div>`}</li>`}).join("")}</ul></div></div></section>
  <section class="band crask"><div class="wrap"><h2>${ar?"ما يطلبه العملاء، وما يسلّمه الطالب":"What clients ask for, and what students deliver"}</h2>
-  <div class="aw"><div class="alist" role="tablist">${R.asks.map((a,i)=>`<button role="tab" data-ask="${i}" aria-selected="${i===crAsk}"><b>${L(a.f)}</b><span>${L(a.q)}</span></button>`).join("")}</div>
+  <div class="aw"><div class="alist" role="tablist">${R.asks.map((a,i)=>`<button role="tab" data-ask="${i}" aria-selected="${i===crAsk}"><img src="assets/${ASKIC[crK][i]}.svg" alt=""><b>${L(a.f)}</b><span>${L(a.q)}</span></button>`).join("")}</div>
   <div class="athread" id="crThread" aria-live="polite"></div></div></div></section>
  <section class="crafter"><div class="wrap"><h2>${ar?"بعد الكورس":"After the course"}</h2><p>${ar?"معرض الأعمال نفسه يفتح ثلاثة طرق.":"The same portfolio opens three paths."}</p>
   <div class="paths">${[[ar?"ادرس وتخصص":"Study and specialize",ar?"ادخل الجامعة أو برنامجًا متقدمًا بمعرض أعمال جاهز يميّزك.":"Go into university or an advanced program with a portfolio that already sets you apart."],[ar?"تدرّب وتوظّف":"Intern and get hired",ar?"تقدّم لفرص التدريب والوظائف المبتدئة واعرض مشاريعك المنشورة.":"Apply for internships and junior roles, and show live projects instead of describing them."],[ar?"اعمل حرًا أو أسّس مشروعك":"Freelance or found",ar?"قدّم خدمات صغيرة لعملاء حقيقيين أو حوّل فكرتك إلى منتج أو وكالة.":"Offer small services to real clients, or turn an idea into a product or an agency."]].map(([h,d])=>`<div class="pth"><h3>${h}</h3><p>${d}</p></div>`).join("")}</div>
@@ -1017,7 +1020,7 @@ function view(){const h=location.hash.slice(1);return h===C.claude.hash?"claude"
 let last="";
 function render(keep){
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- document.getElementById("langBtn").textContent=t("lang");document.getElementById("navCourses").textContent=t("courses");document.getElementById("navFaq").textContent=lang==="ar"?"الأسئلة":"FAQ";document.getElementById("navCar").textContent=lang==="ar"?"الوظائف":"Careers";document.getElementById("footTxt").textContent=t("foot");
+ document.getElementById("langBtn").textContent=t("lang");document.getElementById("navCourses").textContent=t("courses");document.getElementById("navFaq").textContent=lang==="ar"?"الأسئلة":"FAQ";document.getElementById("navCar").textContent=lang==="ar"?"الوظائف":"Careers";document.getElementById("footTxt").textContent=t("foot");document.getElementById("fnav").innerHTML=[["#home",lang==="ar"?"الرئيسية":"Home"],["#"+C.claude.hash,L(C.claude.name)],["#"+C.cinema.hash,L(C.cinema.name)],["#careers",lang==="ar"?"الوظائف":"Careers"],["#faq",lang==="ar"?"الأسئلة الشائعة":"FAQ"]].map(([h,n])=>`<a href="${h}">${n}</a>`).join("");
  const pm=location.hash.match(/^#pdf-(product-engineering|cinematography)-(en|ar)$/);
  if(pm){lang=pm[2];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.body.classList.add("pdfm");app.innerHTML=deck(pm[1]==="cinematography"?"cinema":"claude");return}
  const v=view();
