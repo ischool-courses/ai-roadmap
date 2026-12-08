@@ -59,6 +59,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}
   <a class="logo" href="#home" aria-label="iSchool home"><img src="assets/iSchool_Logo_W.svg" alt="iSchool"></a>
   <nav class="nav">
     <button class="hide-s" data-go="courses" id="navCourses">Courses</button>
+    <button id="navFaq" data-faq>FAQ</button>
     <button class="lang" id="langBtn" aria-label="Switch language">عربي</button>
   </nav>
 </div></header>
@@ -306,6 +307,25 @@ body.pdfm{background:#fff}body.pdfm .top,body.pdfm .foot{display:none}
 .endlogo{position:absolute;bottom:44px;inset-inline-start:56px;height:30px}
 .pdfbtn{margin-top:22px}
 
+.fqh .fqw{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr)}
+.fqs{display:flex;align-items:center;gap:10px;background:#fff;color:var(--navy);border-radius:999px;padding:0 18px;margin-top:24px;max-width:560px;box-shadow:0 8px 0 var(--deep)}
+.fqs input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:16px;min-height:54px;color:var(--navy)}
+.fqs:focus-within{outline:3px solid var(--yellow);outline-offset:2px}
+.fqc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.fqc button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:500}
+.fqc button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.fql{display:grid;gap:30px;max-width:900px}
+.fqg h2{font-size:22px;margin-bottom:12px;color:var(--blue)}
+.fqi{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.fqi summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;font-weight:600;font-size:17px;min-height:44px}
+.fqi summary::-webkit-details-marker{display:none}
+.fqi summary i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:var(--chip);color:var(--blue);display:grid;place-items:center;font-size:20px;transition:transform .2s}
+.fqi[open] summary i{transform:rotate(45deg);background:var(--orange);color:#fff}
+.fqi[open]{border-color:var(--blue)}
+.fqi>div{padding:0 22px 20px;color:var(--mute);font-size:16px;line-height:1.7}.fqi>div b{color:var(--ink);font-weight:600}
+.fqn{color:var(--mute);font-size:16px}
+@media(max-width:760px){.fqh .fqw{grid-template-columns:1fr}.fqh .art{display:none}}
+
 .other{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 </style>
 
@@ -533,7 +553,7 @@ function home(){
 
  <section class="band" style="padding-top:0"><div class="wrap"><div class="cta">
   <div><h2>${t("ch")}</h2><p>${t("cp")}</p>
-  <div class="ctas"><a class="btn b-orange" href="#${C.claude.hash}">${L(C.claude.name)}</a><a class="btn b-ghost" href="#${C.cinema.hash}">${L(C.cinema.name)}</a></div></div>
+  <div class="ctas"><a class="btn b-orange" href="#${C.claude.hash}">${L(C.claude.name)}</a><a class="btn b-ghost" href="#${C.cinema.hash}">${L(C.cinema.name)}</a><a class="btn b-ghost" href="#faq">${lang==="ar"?"أسئلة أولياء الأمور":"Parents' FAQ"}</a></div></div>
   <img src="assets/Deploying_Backend_Apps_Local_VPS_or_Render.svg" alt=""></div></div></section>`;
 }
 
@@ -589,7 +609,7 @@ function course(k){
    ${l.p.link?`<a class="btn b-blue" href="${l.p.link}" target="_blank" rel="noopener">${t("live")} ↗</a>`:""}</div></article></div></div></section>`})()}
 
  <section class="band alt"><div class="wrap other"><div><span class="lbl">${t("otherH")}</span><h2 style="margin-top:12px">${L(o.name)}</h2><p style="color:var(--mute);margin-top:8px;max-width:640px">${L(o.sub)}</p></div>
-  <a class="btn b-blue" href="#${o.hash}">${t("open")} ${arw}</a></div></section>`;
+  <div class="ctas"><a class="btn b-blue" href="#${o.hash}">${t("open")} ${arw}</a><a class="btn b-line" href="#faq">${lang==="ar"?"أسئلة أولياء الأمور":"Parents' FAQ"}</a></div></div></section>`;
 }
 
 const SITE="https://ischool-courses.github.io/ai-roadmap/";
@@ -623,16 +643,59 @@ function deck(k){
   <img class="endlogo" src="assets/iSchool_Logo_W.svg" alt="iSchool"></section>`;
  return `<div class="deck">${cover}${ov}${tk}${lvs}${end}</div>`;
 }
-function view(){const h=location.hash.slice(1);return h===C.claude.hash?"claude":h===C.cinema.hash?"cinema":"home"}
+const FQC=[["all",{en:"All questions",ar:"كل الأسئلة"}],["gen",{en:"Courses & format",ar:"الكورسات ونظام الدراسة"}],["learn",{en:"Learning with AI",ar:"التعلم بالذكاء الاصطناعي"}],["setup",{en:"Devices & tools",ar:"الأجهزة والأدوات"}],["safe",{en:"Safety & ethics",ar:"الأمان والأخلاقيات"}],["prog",{en:"Projects & progress",ar:"المشاريع والمتابعة"}]];
+const FQ=[
+["gen",{en:"What are the two new AI courses?",ar:"ما هما كورسا الذكاء الاصطناعي الجديدان؟"},{en:"<b>AI Product Engineering with Claude</b> teaches students to plan, build, test and launch real digital products, such as websites and apps, by directing Claude and Claude Code. <b>AI Cinematography & Commercial Production</b> teaches students to plan, generate, edit and review real commercials and short films with AI tools like Google Flow, ElevenLabs and CapCut.",ar:"<b>هندسة المنتجات بالذكاء الاصطناعي مع Claude</b> يعلّم الطلاب تخطيط وبناء واختبار وإطلاق منتجات رقمية حقيقية مثل المواقع والتطبيقات، من خلال توجيه Claude وClaude Code. و<b>التصوير السينمائي والإنتاج الإعلاني بالذكاء الاصطناعي</b> يعلّم الطلاب تخطيط وتوليد ومونتاج ومراجعة إعلانات وأفلام قصيرة حقيقية بأدوات مثل Google Flow وElevenLabs وCapCut."}],
+["gen",{en:"How are the sessions delivered?",ar:"كيف تُقدَّم الحصص؟"},{en:"Every session is <b>60 minutes, one-to-one</b> with an iSchool tutor, in both courses.",ar:"كل حصة مدتها <b>60 دقيقة، بشكل فردي (طالب واحد مع المدرّب)</b> مع مدرّب من آي سكول، في الكورسين."}],
+["gen",{en:"How long is each course?",ar:"ما مدة كل كورس؟"},{en:"Each course has <b>24 sessions in 3 levels of 8</b>. Every level ends with a finished project, so your child completes something real every 8 sessions. The Cinematography course runs over about 6 months, around 2 months per level.",ar:"كل كورس فيه <b>24 حصة على 3 مستويات، 8 حصص لكل مستوى</b>. وكل مستوى ينتهي بمشروع مكتمل، فيُنجز طفلك عملًا حقيقيًا كل 8 حصص. ويمتد كورس التصوير السينمائي لنحو 6 أشهر، بمعدل شهرين تقريبًا لكل مستوى."}],
+["gen",{en:"Which course is right for my child?",ar:"أي كورس يناسب طفلي؟"},{en:"If your child enjoys building things that work, like apps, websites and games, start with <b>AI Product Engineering</b>. If they love visuals, storytelling, video and ads, start with <b>AI Cinematography</b>. The short quiz on the home page suggests a starting point in three questions.",ar:"إذا كان طفلك يحب بناء أشياء تعمل مثل التطبيقات والمواقع والألعاب، فابدأ بـ<b>هندسة المنتجات</b>. وإذا كان يحب الصورة والحكي والفيديو والإعلانات، فابدأ بـ<b>التصوير السينمائي</b>. والاختبار القصير في الصفحة الرئيسية يقترح نقطة البداية في ثلاثة أسئلة."}],
+["gen",{en:"Can my child take both courses?",ar:"هل يمكن لطفلي أن يأخذ الكورسين؟"},{en:"Yes. The courses are designed to work together: one teaches students to <b>build</b> a product, the other to <b>market</b> it with a professional ad. Your child can start with either one.",ar:"نعم. صُمّم الكورسان ليكمّل أحدهما الآخر: الأول يعلّم الطالب <b>بناء</b> المنتج، والثاني يعلّمه <b>تسويقه</b> بإعلان احترافي. ويمكن لطفلك أن يبدأ بأيهما."}],
+["gen",{en:"What age is the Cinematography course for?",ar:"لأي سن كورس التصوير السينمائي؟"},{en:"Students aged <b>7 to 18</b>. Because the range is wide, the tutor adapts the teaching method and the examples to each student's age and level, <b>case by case</b>. A younger child and a teenager follow the same roadmap, but at a different depth and pace.",ar:"للطلاب من <b>7 إلى 18 سنة</b>. ولأن المدى العمري واسع، يكيّف المدرّب طريقة الشرح والأمثلة حسب سن كل طالب ومستواه <b>حالة بحالة</b>. فالطفل الأصغر والمراهق يتبعان نفس خريطة الكورس، لكن بعمق وسرعة مختلفين."}],
+["gen",{en:"Does my child need coding or filming experience?",ar:"هل يحتاج طفلي إلى خبرة في البرمجة أو التصوير؟"},{en:"No. The Claude course needs only basic computer skills and has no coding prerequisites. The Cinematography course starts from the basics: shot sizes, lighting, storytelling and writing a creative brief.",ar:"لا. كورس Claude يحتاج فقط مهارات أساسية في استخدام الكمبيوتر ولا يشترط أي خبرة برمجية. وكورس التصوير السينمائي يبدأ من الأساسيات: أحجام اللقطات والإضاءة والحكي وكتابة المتطلبات الإبداعية."}],
+["learn",{en:"If AI does the work, what does my child actually learn?",ar:"إذا كان الذكاء الاصطناعي يقوم بالعمل، فماذا يتعلم طفلي فعلًا؟"},{en:"Both courses follow a <b>20 / 60 / 20</b> method. In the first 20% of the work, your child thinks and plans: requirements and designs, or scripts and storyboards. In the middle 60%, they direct AI to do the heavy building or generating. In the last 20%, they test, review and fix the result themselves. The AI is the tool; your child makes the decisions and is responsible for the quality.",ar:"يتبع الكورسان منهجية <b>20 / 60 / 20</b>. في أول 20% من العمل يفكّر طفلك ويخطط: المتطلبات والتصميمات، أو السيناريو ولوحات القصة. وفي الـ60% الوسطى يوجّه الذكاء الاصطناعي لينفّذ البناء أو التوليد. وفي آخر 20% يختبر النتيجة ويراجعها ويصلحها بنفسه. فالذكاء الاصطناعي أداة، وطفلك هو من يتخذ القرارات ويتحمل مسؤولية الجودة."}],
+["learn",{en:"Will my child learn to code in the Claude course?",ar:"هل سيتعلم طفلي البرمجة في كورس Claude؟"},{en:"Your child will learn how real software works rather than typing every line by hand. That covers project structure, databases and SQL, APIs, sign-in and permissions, Git version control, testing, security and deployment. Claude Code writes much of the code under your child's direction, and your child must understand, test and approve what it builds.",ar:"سيتعلم طفلك كيف تعمل البرمجيات الحقيقية بدلًا من كتابة كل سطر بيده. ويشمل ذلك هيكلة المشاريع وقواعد البيانات وSQL والـAPI وتسجيل الدخول والصلاحيات وإدارة النسخ بـGit والاختبار والأمان والنشر. يكتب Claude Code جزءًا كبيرًا من الكود بتوجيه من طفلك، وعلى طفلك أن يفهم ما بُني ويختبره ويعتمده."}],
+["learn",{en:"Isn't this just “vibe coding” or typing prompts?",ar:"أليس هذا مجرد “برمجة عشوائية” أو كتابة أوامر؟"},{en:"No. In the Claude course, students write the requirements, user stories and designs <i>before</i> any code is written, and whole sessions cover the risks of careless AI coding, such as missing requirements, exposed passwords and security gaps. In the Cinematography course, students learn camera language, lighting, sound design and storytelling, and plan every shot before generating it.",ar:"لا. في كورس Claude يكتب الطلاب المتطلبات وقصص المستخدم والتصميمات <i>قبل</i> كتابة أي كود، وهناك حصص كاملة عن مخاطر البرمجة العشوائية بالذكاء الاصطناعي مثل المتطلبات الناقصة وكشف كلمات المرور والثغرات الأمنية. وفي كورس التصوير السينمائي يتعلم الطلاب لغة الكاميرا والإضاءة وتصميم الصوت والحكي، ويخططون لكل لقطة قبل توليدها."}],
+["learn",{en:"How does the course keep my child thinking critically about AI?",ar:"كيف يحافظ الكورس على التفكير النقدي لطفلي تجاه الذكاء الاصطناعي؟"},{en:"Students learn that AI makes mistakes. The Claude course teaches them to spot AI “hallucinations”, read error messages, test every feature and only keep verified fixes. The Cinematography course uses a draft-first workflow: students review drafts for quality and consistency before anything final is produced.",ar:"يتعلم الطلاب أن الذكاء الاصطناعي يخطئ. فكورس Claude يعلّمهم اكتشاف “هلوسات” الذكاء الاصطناعي وقراءة رسائل الأخطاء واختبار كل خاصية والاحتفاظ بالإصلاحات المؤكدة فقط. وكورس التصوير السينمائي يعتمد مبدأ “المسودة أولًا”: يراجع الطلاب المسودات من حيث الجودة والاتساق قبل إنتاج أي نسخة نهائية."}],
+["setup",{en:"What device does my child need?",ar:"ما الجهاز الذي يحتاجه طفلي؟"},{en:"A <b>laptop or desktop computer</b>. Tablets and phones are not suitable for either course, because students work with editors, design tools and video tools that need a full computer.",ar:"<b>لابتوب أو كمبيوتر مكتبي</b>. التابلت والموبايل غير مناسبين لأي من الكورسين، لأن الطلاب يعملون على محررات وأدوات تصميم وأدوات فيديو تحتاج إلى كمبيوتر كامل."}],
+["setup",{en:"Do we need to pay for Claude, Google Flow, ElevenLabs or other AI tools?",ar:"هل نحتاج إلى الدفع مقابل Claude أو Google Flow أو ElevenLabs أو غيرها؟"},{en:"No. <b>iSchool provides all the tool accounts</b> students need during the course, at no extra cost to families.",ar:"لا. <b>توفّر آي سكول كل حسابات الأدوات</b> التي يحتاجها الطلاب خلال الكورس، دون أي تكلفة إضافية على الأسرة."}],
+["setup",{en:"Which tools will my child use?",ar:"ما الأدوات التي سيستخدمها طفلي؟"},{en:"<b>Claude course:</b> Claude, Claude Code, Claude Design, Figma, VS Code, Git and GitHub, Supabase, Google Stitch, the Gemini API, Bruno, Chrome DevTools, Lighthouse, n8n, Playwright, and Vercel or Netlify.<br><b>Cinematography course:</b> ChatGPT, Canva, Google Flow, ElevenLabs, CapCut, Remotion with VS Code, Manus and VLC.",ar:"<b>كورس Claude:</b> Claude وClaude Code وClaude Design وFigma وVS Code وGit وGitHub وSupabase وGoogle Stitch وGemini API وBruno وChrome DevTools وLighthouse وn8n وPlaywright وVercel أو Netlify.<br><b>كورس التصوير السينمائي:</b> ChatGPT وCanva وGoogle Flow وElevenLabs وCapCut وRemotion مع VS Code وManus وVLC."}],
+["setup",{en:"Do we need to install any software?",ar:"هل نحتاج إلى تثبيت أي برامج؟"},{en:"Most tools run in the web browser. The Claude course also uses free developer tools such as VS Code and Git on the computer, which students set up step by step in the early sessions. In the Cinematography course, VS Code is used for the Remotion animation sessions in Level 2.",ar:"معظم الأدوات تعمل من المتصفح. ويستخدم كورس Claude أيضًا أدوات مطوّرين مجانية مثل VS Code وGit على الكمبيوتر، يجهّزها الطلاب خطوة بخطوة في الحصص الأولى. وفي كورس التصوير السينمائي يُستخدم VS Code في حصص التحريك بـRemotion في المستوى الثاني."}],
+["safe",{en:"Does the course teach responsible use of AI?",ar:"هل يعلّم الكورس الاستخدام المسؤول للذكاء الاصطناعي؟"},{en:"Yes, as part of the content itself. The Cinematography course has a session on <b>AI licensing, voice consent and commercial rights</b>. The Claude course covers <b>protecting personal data, keeping passwords and keys secret, and security testing</b>. In both, students learn that they are responsible for what they publish.",ar:"نعم، كجزء من المحتوى نفسه. ففي كورس التصوير السينمائي حصة عن <b>تراخيص الذكاء الاصطناعي وموافقة أصحاب الأصوات والحقوق التجارية</b>. وكورس Claude يغطي <b>حماية البيانات الشخصية والحفاظ على سرية كلمات المرور والمفاتيح واختبارات الأمان</b>. وفي الكورسين يتعلم الطلاب أنهم مسؤولون عما ينشرونه."}],
+["safe",{en:"Do the projects use real customers or real payments?",ar:"هل تستخدم المشاريع عملاء حقيقيين أو مدفوعات حقيقية؟"},{en:"No. Projects are educational. For example, the ShopEase store clearly says it is a demo store: its products are fictional, orders are simulated and no real payments are taken.",ar:"لا. المشاريع تعليمية. فمثلًا يوضّح متجر ShopEase أنه متجر تجريبي: منتجاته خيالية، والطلبات محاكاة، ولا تتم أي مدفوعات حقيقية."}],
+["prog",{en:"What will my child have at the end of each level?",ar:"ماذا سيكون لدى طفلي في نهاية كل مستوى؟"},{en:"<b>Claude course:</b> a live, published product every level: three portfolio projects in Level 1, a Talabat-style delivery app in Level 2, and their own startup product in Level 3, presented to an engineering jury.<br><b>Cinematography course:</b> a finished, publish-ready film every level: a product ad and a club trailer in Level 1, a three-episode micro-series in Level 2, and a full ad campaign with a director reel and pitch deck in Level 3.",ar:"<b>كورس Claude:</b> منتج منشور على الإنترنت في كل مستوى: ثلاثة مشاريع في المستوى الأول، وتطبيق توصيل على غرار طلبات في المستوى الثاني، ومنتج شركته الناشئة في المستوى الثالث يعرضه أمام لجنة تحكيم هندسية.<br><b>كورس التصوير السينمائي:</b> فيلم مكتمل جاهز للنشر في كل مستوى: إعلان منتج وتريلر نادٍ في المستوى الأول، ومسلسل قصير من ثلاث حلقات في المستوى الثاني، وحملة إعلانية كاملة مع ريل للمخرج وعرض تقديمي في المستوى الثالث."}],
+["prog",{en:"How can I follow what my child is learning?",ar:"كيف أتابع ما يتعلمه طفلي؟"},{en:"Every session produces a concrete output, such as a product document, a design, a storyboard or a video clip, and every level ends with a project you can open or watch. Each course page on this site lists all 24 sessions, and you can download the full roadmap as a PDF from the top of each course page.",ar:"كل حصة تنتج مخرجًا ملموسًا، مثل وثيقة منتج أو تصميم أو لوحة قصة أو مقطع فيديو، وكل مستوى ينتهي بمشروع يمكنك فتحه أو مشاهدته. وتعرض صفحة كل كورس على هذا الموقع الحصص الـ24 كاملة، ويمكنك تحميل الخريطة كاملة بصيغة PDF من أعلى صفحة كل كورس."}],
+["prog",{en:"Can I see examples of student projects?",ar:"هل يمكنني رؤية أمثلة لمشاريع الطلاب؟"},{en:"Yes. Open either course page and pick a level in the final project card. You can try the live apps, such as FoodDash and ShopEase, and watch the films, such as the PULSE ad, the Al Ahly trailer, “5% Left” and the KOVA campaign.",ar:"نعم. افتح صفحة أي كورس واختر مستوى من بطاقة المشروع النهائي. يمكنك تجربة التطبيقات المنشورة مثل FoodDash وShopEase، ومشاهدة الأفلام مثل إعلان PULSE وتريلر الأهلي و“5% Left” وحملة KOVA."}]
+];
+let fqCat="all";
+function faq(){
+ const ar=lang==="ar";
+ return `<section class="chero fqh"><div class="wrap fqw"><div><div class="crumb"><button data-home>${t("home")}</button><span>${ar?"أسئلة أولياء الأمور":"Parents' FAQ"}</span></div>
+  <h1>${ar?"أسئلة يطرحها أولياء الأمور":"Questions parents ask"}</h1><p class="intro">${ar?"كل ما تحتاج معرفته عن الكورسين: نظام الحصص، والأجهزة والأدوات، وكيف يتعلم طفلك مع الذكاء الاصطناعي، وما الذي سيبنيه.":"Everything you need to know about the two courses: how sessions work, devices and tools, how your child learns with AI, and what they will build."}</p>
+  <label class="fqs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="fqq" type="search" placeholder="${ar?"ابحث في الأسئلة...":"Search questions..."}" aria-label="${ar?"ابحث في الأسئلة":"Search questions"}"></label></div>
+  <div class="art"><img src="assets/Help_Desk.svg" alt=""></div></div></section>
+ <section class="band"><div class="wrap">
+  <div class="fqc" role="tablist">${FQC.map(([k,n])=>`<button role="tab" data-fq="${k}" aria-selected="${k===fqCat}">${L(n)}</button>`).join("")}</div>
+  <div class="fql">${FQC.slice(1).map(([k,n])=>`<div class="fqg" data-g="${k}" ${fqCat!=="all"&&fqCat!==k?"hidden":""}><h2>${L(n)}</h2>${FQ.filter(q=>q[0]===k).map(q=>`<details class="fqi"><summary>${L(q[1])}<i aria-hidden="true">+</i></summary><div>${L(q[2])}</div></details>`).join("")}</div>`).join("")}
+   <p class="fqn" hidden>${ar?"لا توجد أسئلة مطابقة. جرّب كلمة أخرى.":"No matching questions. Try another word."}</p></div>
+ </div></section>
+ <section class="band" style="padding-top:0"><div class="wrap"><div class="cta"><div><h2>${ar?"عندك سؤال آخر؟":"Still have a question?"}</h2><p>${ar?"تواصل مع مستشار آي سكول الخاص بك، أو استكشف تفاصيل كل كورس.":"Contact your iSchool advisor, or explore each course in detail."}</p>
+  <div class="ctas"><a class="btn b-orange" href="#${C.claude.hash}">${L(C.claude.name)}</a><a class="btn b-ghost" href="#${C.cinema.hash}">${L(C.cinema.name)}</a></div></div><img src="assets/AI_Chatbot_Assistant.svg" alt=""></div></div></section>`;
+}
+function fqFilter(){const q=(document.getElementById("fqq")?.value||"").trim().toLowerCase();let any=0;
+ document.querySelectorAll(".fqg").forEach(g=>{let n=0;const catOk=fqCat==="all"||g.dataset.g===fqCat;
+  g.querySelectorAll(".fqi").forEach(d=>{const ok=catOk&&(!q||d.textContent.toLowerCase().includes(q));d.hidden=!ok;if(ok)n++;if(q&&ok)d.open=true});
+  g.hidden=!n;any+=n});
+ const e=document.querySelector(".fqn");if(e)e.hidden=!!any}
+function view(){const h=location.hash.slice(1);return h===C.claude.hash?"claude":h===C.cinema.hash?"cinema":h==="faq"?"faq":"home"}
 let last="";
 function render(keep){
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- document.getElementById("langBtn").textContent=t("lang");document.getElementById("navCourses").textContent=t("courses");document.getElementById("footTxt").textContent=t("foot");
+ document.getElementById("langBtn").textContent=t("lang");document.getElementById("navCourses").textContent=t("courses");document.getElementById("navFaq").textContent=lang==="ar"?"الأسئلة الشائعة":"FAQ";document.getElementById("footTxt").textContent=t("foot");
  const pm=location.hash.match(/^#pdf-(product-engineering|cinematography)-(en|ar)$/);
  if(pm){lang=pm[2];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.body.classList.add("pdfm");app.innerHTML=deck(pm[1]==="cinematography"?"cinema":"claude");return}
  const v=view();
- document.title=v==="home"?(lang==="ar"?"خريطة آي سكول للذكاء الاصطناعي":"iSchool AI Roadmap"):L(C[v].name)+" · iSchool";
- const y=scrollY;app.innerHTML=v==="home"?home():course(v);quiz();
+ document.title=v==="home"?(lang==="ar"?"خريطة آي سكول للذكاء الاصطناعي":"iSchool AI Roadmap"):v==="faq"?(lang==="ar"?"أسئلة أولياء الأمور · آي سكول":"Parents' FAQ · iSchool"):L(C[v].name)+" · iSchool";
+ const y=scrollY;app.innerHTML=v==="home"?home():v==="faq"?faq():course(v);quiz();if(v==="faq")fqFilter();
  if(keep)scrollTo(0,y);else if(v!==last)scrollTo(0,0);last=v;
 }
 function goSec(id){const run=()=>document.getElementById(id)?.scrollIntoView({behavior:"smooth"});if(view()!=="home"){history.pushState(null,"",location.pathname+location.search+"#home");render();setTimeout(run,60)}else run()}
@@ -640,12 +703,15 @@ function goSec(id){const run=()=>document.getElementById(id)?.scrollIntoView({be
 document.addEventListener("click",e=>{
  const g=e.target.closest("[data-go]");if(g){goSec(g.dataset.go);return}
  if(e.target.closest("[data-home]")){location.hash="home";return}
+ if(e.target.closest("[data-faq]")){location.hash="faq";return}
+ const fq=e.target.closest("[data-fq]");if(fq){fqCat=fq.dataset.fq;document.querySelectorAll("[data-fq]").forEach(b=>b.setAttribute("aria-selected",b===fq));fqFilter();return}
  const a=e.target.closest("[data-a]");if(a){picks[qi]=a.dataset.a;qi++;quiz();return}
  if(e.target.closest("[data-back]")){qi=Math.max(0,qi-1);quiz();return}
  if(e.target.closest("[data-again]")){qi=0;picks=[];quiz();return}
  const l=e.target.closest("[data-lvl]");if(l){lvl=+l.dataset.lvl;render(true);return}
 });
 document.getElementById("langBtn").addEventListener("click",()=>{lang=lang==="en"?"ar":"en";try{localStorage.setItem("is-lang",lang)}catch(e){}render(true)});
+document.addEventListener("input",e=>{if(e.target.id==="fqq")fqFilter()});
 addEventListener("hashchange",()=>{lvl=0;render()});
 render();
 }
