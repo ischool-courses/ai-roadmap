@@ -59,6 +59,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}
   <a class="logo" href="#home" aria-label="iSchool home"><img src="assets/iSchool_Logo_W.svg" alt="iSchool"></a>
   <nav class="nav">
     <button class="hide-s" data-go="courses" id="navCourses">Courses</button>
+    <button id="navCar" data-car>Careers</button>
     <button id="navFaq" data-faq>FAQ</button>
     <button class="lang" id="langBtn" aria-label="Switch language">عربي</button>
   </nav>
@@ -325,6 +326,23 @@ body.pdfm{background:#fff}body.pdfm .top,body.pdfm .foot{display:none}
 .fqi>div{padding:0 22px 20px;color:var(--mute);font-size:16px;line-height:1.7}.fqi>div b{color:var(--ink);font-weight:600}
 .fqn{color:var(--mute);font-size:16px}
 @media(max-width:760px){.fqh .fqw{grid-template-columns:1fr}.fqh .art{display:none}}
+
+.crt{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.crt button{min-height:46px;padding:10px 18px;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-weight:600;font-size:15px}
+.crt button[aria-selected=true]{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.crr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.crc{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.crc img{width:52px;height:52px;flex:none}.crc h3{font-size:18px;margin:6px 0 6px}.crc p{color:var(--mute);font-size:15px;line-height:1.55}
+.crl{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--orange);border-radius:999px;padding:2px 10px}
+.crf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.crfi{display:grid;gap:6px;justify-items:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}.crfi img{width:44px;height:44px}.crfi b{font-weight:600;font-size:17px}.crfi small{color:var(--blue);font-weight:500;font-size:13px}
+.crg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start}
+.crgl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.crgl li{display:flex;gap:12px;align-items:center;background:var(--alt);border-radius:16px;padding:14px 16px;font-weight:500}.crgl img{width:28px;height:28px;flex:none}
+.crage{background:var(--navy);color:#fff;border-radius:24px;padding:26px;display:grid;gap:12px}.crage h3{color:var(--yellow);font-size:20px}.crage p{opacity:.92;font-size:15px;line-height:1.6}
+:root[data-theme=dark] .crage{background:#22336A}
+.crp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.crpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:8px;align-content:start}.crpi span{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center}.crpi:nth-child(2) span{background:var(--orange)}.crpi:nth-child(3) span{background:var(--sky)}.crpi h3{font-size:18px}.crpi p{color:var(--mute);font-size:15px}
+.crnote{color:var(--mute);font-size:14px;margin-top:18px;max-width:760px}
+@media(max-width:860px){.crg,.crp{grid-template-columns:1fr}}
 
 .other{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 </style>
@@ -609,7 +627,7 @@ function course(k){
    ${l.p.link?`<a class="btn b-blue" href="${l.p.link}" target="_blank" rel="noopener">${t("live")} ↗</a>`:""}</div></article></div></div></section>`})()}
 
  <section class="band alt"><div class="wrap other"><div><span class="lbl">${t("otherH")}</span><h2 style="margin-top:12px">${L(o.name)}</h2><p style="color:var(--mute);margin-top:8px;max-width:640px">${L(o.sub)}</p></div>
-  <div class="ctas"><a class="btn b-blue" href="#${o.hash}">${t("open")} ${arw}</a><a class="btn b-line" href="#faq">${lang==="ar"?"أسئلة أولياء الأمور":"Parents' FAQ"}</a></div></div></section>`;
+  <div class="ctas"><a class="btn b-blue" href="#${o.hash}">${t("open")} ${arw}</a><a class="btn b-line" href="#faq">${lang==="ar"?"أسئلة أولياء الأمور":"Parents' FAQ"}</a><button class="btn b-line" data-car="${k}">${lang==="ar"?"المستقبل المهني":"Careers after the course"}</button></div></div></section>`;
 }
 
 const SITE="https://ischool-courses.github.io/ai-roadmap/";
@@ -686,16 +704,59 @@ function fqFilter(){const q=(document.getElementById("fqq")?.value||"").trim().t
   g.querySelectorAll(".fqi").forEach(d=>{const ok=catOk&&(!q||d.textContent.toLowerCase().includes(q));d.hidden=!ok;if(ok)n++;if(q&&ok)d.open=true});
   g.hidden=!n;any+=n});
  const e=document.querySelector(".fqn");if(e)e.hidden=!!any}
-function view(){const h=location.hash.slice(1);return h===C.claude.hash?"claude":h===C.cinema.hash?"cinema":h==="faq"?"faq":"home"}
+const CR={
+claude:{roles:[
+["Teaching",{en:"AI product engineer",ar:"مهندس منتجات بالذكاء الاصطناعي"},{en:"Plans features, directs AI coding agents like Claude Code, then tests and ships the result. The core of the whole course.",ar:"يخطط الخصائص ويوجّه وكلاء البرمجة الذكية مثل Claude Code، ثم يختبر النتيجة ويطلقها. وهو جوهر الكورس كله."},"L1–L3"],
+["Project",{en:"Full-stack web developer (AI-assisted)",ar:"مطوّر ويب متكامل (بمساعدة الذكاء الاصطناعي)"},{en:"Builds websites and web apps end to end: frontend, database, APIs, sign-in and deployment.",ar:"يبني المواقع وتطبيقات الويب من البداية للنهاية: الواجهة وقاعدة البيانات والـAPI وتسجيل الدخول والنشر."},"L2"],
+["Written",{en:"Junior product manager",ar:"مدير منتج مبتدئ"},{en:"Turns a business problem into a PRD, user stories and an MVP scope, and decides what gets built first.",ar:"يحوّل مشكلة العمل إلى وثيقة منتج وقصص مستخدم ونطاق منتج أولي، ويقرر ما يُبنى أولًا."},"L1, L3"],
+["Checkmark",{en:"QA and test engineer",ar:"مهندس اختبار وجودة"},{en:"Finds bugs before users do, with acceptance, integration and end-to-end tests using tools like Playwright.",ar:"يكتشف الأخطاء قبل المستخدمين، باختبارات القبول والتكامل والاختبارات الشاملة بأدوات مثل Playwright."},"L1–L3"],
+["activities_on",{en:"AI automation and integration specialist",ar:"أخصائي أتمتة وتكامل بالذكاء الاصطناعي"},{en:"Connects tools through APIs, MCP and n8n so businesses save hours of manual work.",ar:"يربط الأدوات عبر الـAPI وMCP وn8n لتوفير ساعات من العمل اليدوي على الشركات."},"L3"],
+["Help_Desk",{en:"Web security and quality reviewer",ar:"مراجع أمان وجودة لمواقع الويب"},{en:"Audits AI-built apps for exposed keys, broken access control and data leaks, a growing need as more apps are built with AI.",ar:"يدقق التطبيقات المبنية بالذكاء الاصطناعي بحثًا عن المفاتيح المكشوفة وثغرات الصلاحيات وتسريب البيانات، وهي حاجة متزايدة مع انتشار البناء بالذكاء الاصطناعي."},"L1–L3"],
+["Achievments",{en:"Startup founder",ar:"مؤسس شركة ناشئة"},{en:"Takes an idea from problem to live product, then pitches it, exactly what Level 3 rehearses with the engineering jury.",ar:"ينقل الفكرة من المشكلة إلى منتج منشور ثم يعرضها، وهو بالضبط ما يتدرّب عليه الطالب في المستوى الثالث أمام لجنة التحكيم."},"L3"]],
+fields:[["Coin",{en:"E-commerce and online stores",ar:"التجارة الإلكترونية والمتاجر"},"ShopEase"],["Default_Avatar",{en:"Delivery apps and marketplaces",ar:"تطبيقات التوصيل والأسواق الإلكترونية"},"FoodDash"],["Schedule",{en:"Events and booking systems",ar:"الفعاليات وأنظمة الحجز"},"TechFest"],["lesson2",{en:"Tourism, culture and museums",ar:"السياحة والثقافة والمتاحف"},"Pharaoh's Hall"],["Diamond",{en:"Startups and SaaS products",ar:"الشركات الناشئة ومنتجات SaaS"},"L3"],["1_Module",{en:"EdTech and learning platforms",ar:"تكنولوجيا التعليم ومنصات التعلم"},""]],
+gigs:{en:["A website or landing page for a local business","Setting up a small online store","A booking or registration web app for an event, clinic or gym","Adding an AI assistant to an existing website","Automating a repetitive workflow with n8n","Testing and fixing an app someone built quickly with AI"],ar:["موقع أو صفحة هبوط لمشروع محلي","تجهيز متجر إلكتروني صغير","تطبيق ويب للحجز أو التسجيل لفعالية أو عيادة أو جيم","إضافة مساعد ذكي لموقع قائم","أتمتة مهمة متكررة باستخدام n8n","اختبار وإصلاح تطبيق بناه شخص بسرعة بالذكاء الاصطناعي"]}},
+cinema:{roles:[
+["Video_Upload_Icon",{en:"AI video creator and filmmaker",ar:"صانع أفلام وفيديو بالذكاء الاصطناعي"},{en:"Plans, generates and edits short films and ads with tools like Google Flow, ElevenLabs and CapCut.",ar:"يخطط ويولّد ويمنتج الأفلام القصيرة والإعلانات بأدوات مثل Google Flow وElevenLabs وCapCut."},"L1–L3"],
+["Presentation",{en:"Commercial and ad producer",ar:"منتج إعلانات"},{en:"Takes a client brief to a finished ad: script, storyboard, budget, production and delivery.",ar:"ينقل متطلبات العميل إلى إعلان مكتمل: السيناريو ولوحة القصة والميزانية والإنتاج والتسليم."},"L1, L3"],
+["lessons_on",{en:"Motion designer",ar:"مصمم موشن جرافيك"},{en:"Creates animated logos, product UI overlays, kinetic text and branded end cards, including with code in Remotion.",ar:"يصمم الشعارات المتحركة وطبقات واجهة المنتج والنصوص المتحركة وبطاقات النهاية، ومنها بالكود عبر Remotion."},"L2, L3"],
+["Feedback",{en:"Video editor and sound designer",ar:"مونتير ومصمم صوت"},{en:"Cuts, paces and mixes video with voice, music, foley and sound effects.",ar:"يقطّع الفيديو ويضبط إيقاعه ويمزج الصوت والموسيقى والمؤثرات."},"L1, L2"],
+["Community",{en:"Social media and UGC content creator",ar:"صانع محتوى للسوشيال ميديا وUGC"},{en:"Makes vertical reels, UGC-style ads and A/B hook variations for brands' social channels.",ar:"يصنع ريلز عمودية وإعلانات بأسلوب UGC وبدايات بديلة لقنوات العلامات التجارية على السوشيال ميديا."},"L2, L3"],
+["Participants",{en:"Localization and dubbing producer",ar:"منتج دبلجة وتوطين"},{en:"Adapts ads between Arabic and English with AI dubbing and lip-sync.",ar:"يكيّف الإعلانات بين العربية والإنجليزية بالدبلجة الذكية ومزامنة الشفاه."},"L2"],
+["Achievments",{en:"Creative director and agency founder",ar:"مدير إبداعي ومؤسس وكالة"},{en:"Leads campaigns, prices projects and pitches clients, as rehearsed in the Level 3 agency capstone.",ar:"يقود الحملات ويسعّر المشاريع ويعرض على العملاء، كما يتدرّب الطالب في مشروع الوكالة بالمستوى الثالث."},"L3"]],
+fields:[["Coin",{en:"Brands and e-commerce",ar:"العلامات التجارية والتجارة الإلكترونية"},"PULSE · KOVA"],["Achievments",{en:"Sports clubs and entertainment",ar:"الأندية الرياضية والترفيه"},"Al Ahly"],["Presentation",{en:"Advertising and creative agencies",ar:"وكالات الإعلان والإبداع"},"L3"],["Community",{en:"Social media marketing",ar:"التسويق عبر السوشيال ميديا"},""],["Diamond",{en:"Startups and app launches",ar:"الشركات الناشئة وإطلاق التطبيقات"},""],["1_Module",{en:"Education and online content",ar:"التعليم والمحتوى الرقمي"},""]],
+gigs:{en:["A 15–30 second product ad for a small brand","Vertical reels and UGC-style ads for social media","Animated logo intros and branded end cards","Arabic/English voiceover or dubbing","A promo trailer for a team, school event or club","Product feature videos for an app launch"],ar:["إعلان منتج من 15 إلى 30 ثانية لعلامة صغيرة","ريلز عمودية وإعلانات بأسلوب UGC للسوشيال ميديا","مقدمات شعار متحركة وبطاقات نهاية بهوية العلامة","تعليق صوتي أو دبلجة بالعربية والإنجليزية","تريلر ترويجي لفريق أو فعالية مدرسية أو نادٍ","فيديوهات خصائص منتج لإطلاق تطبيق"]}}
+};
+let crK="claude";
+function careers(){
+ const ar=lang==="ar",c=C[crK],r=CR[crK];
+ return `<section class="chero fqh"><div class="wrap fqw"><div><div class="crumb"><button data-home>${t("home")}</button><span>${ar?"المستقبل المهني":"Careers"}</span></div>
+  <h1>${ar?"إلى أين يمكن أن يأخذك هذا الكورس؟":"Where can this course take you?"}</h1><p class="intro">${ar?"للطلاب الأكبر سنًا: الوظائف والأدوار ومجالات العمل وفرص العمل الحر التي تفتحها المهارات والمشاريع التي تبنيها في الكورس.":"For older students: the jobs, roles, business fields and freelance work that the skills and projects from each course can lead to."}</p>
+  <div class="crt" role="tablist">${["claude","cinema"].map(k=>`<button role="tab" data-cr="${k}" aria-selected="${k===crK}">${L(C[k].name)}</button>`).join("")}</div></div>
+  <div class="art"><img src="assets/${crK==="claude"?"Teaching":"Video_Upload_Icon"}.svg" alt=""></div></div></section>
+ <section class="band"><div class="wrap"><div class="sh"><span class="lbl">${ar?"الأدوار والوظائف":"Jobs and roles"}</span><h2>${ar?"أدوار تستخدم ما تتعلمه مباشرة":"Roles that use what you learn, directly"}</h2><p>${ar?"تشير الشارة إلى المستوى الذي يبني فيه الكورس مهارات كل دور.":"The tag shows which level of the course builds the skills for each role."}</p></div>
+  <div class="crr">${r.roles.map(([ic,n,d,lv])=>`<article class="crc"><img src="assets/${ic}.svg" alt=""><div><span class="crl">${ar?"المستوى "+lv.replace(/L/g,"").replace(", "," و"):lv}</span><h3>${L(n)}</h3><p>${L(d)}</p></div></article>`).join("")}</div></div></section>
+ <section class="band alt"><div class="wrap"><div class="sh"><span class="lbl">${ar?"مجالات العمل":"Business fields"}</span><h2>${ar?"قطاعات تحتاج هذه المهارات":"Industries that need these skills"}</h2><p>${ar?"مشاريع الكورس نفسها مأخوذة من هذه القطاعات.":"The course's own projects come from these industries."}</p></div>
+  <div class="crf">${r.fields.map(([ic,n,ex])=>`<div class="crfi"><img src="assets/${ic}.svg" alt=""><b>${L(n)}</b>${ex?`<small>${ar?"في الكورس: ":"In the course: "}${ex.replace(/L3/,ar?"المستوى 3":"Level 3")}</small>`:""}</div>`).join("")}</div></div></section>
+ <section class="band"><div class="wrap crg"><div><div class="sh"><span class="lbl">${ar?"العمل الحر":"Freelancing"}</span><h2>${ar?"أول مشاريع مدفوعة يمكنك تقديمها":"First paid projects you could offer"}</h2><p>${ar?"خدمات صغيرة وواضحة تناسب معرض أعمال الطالب بعد الكورس.":"Small, clear services that match a student's portfolio after the course."}</p></div>
+  <ul class="crgl">${r.gigs[lang].map(g=>`<li><img src="assets/Checkmark.svg" alt="">${g}</li>`).join("")}</ul></div>
+  <aside class="crage"><h3>${ar?"العمل الحر قبل سن 18":"Freelancing under 18"}</h3>
+   <p>${ar?"معظم منصات العمل الحر تشترط أن يكون عمرك 18 سنة على الأقل، ومنها Upwork ومستقل. أما Fiverr فيسمح لمن هم بين 13 و17 سنة فقط من خلال حساب يملكه ويديره أحد الوالدين أو ولي الأمر.":"Most freelance platforms require you to be at least 18, including Upwork and Mostaql. Fiverr allows ages 13 to 17 only through an account owned and managed by a parent or guardian."}</p>
+   <p>${ar?"قبل 18: ركّز على بناء معرض أعمالك، وجرّب مشاريع حقيقية لعائلتك أو مدرستك أو مشروع محلي بمشاركة ولي أمرك. وتحقق دائمًا من شروط أي منصة قبل التسجيل.":"Before 18: focus on your portfolio and try real projects for family, school or a local business with a parent involved. Always check a platform's current terms before signing up."}</p></aside></div></section>
+ <section class="band alt"><div class="wrap"><div class="sh"><span class="lbl">${ar?"الطريق بعد الكورس":"After the course"}</span><h2>${ar?"ثلاثة طرق يمكنك اختيارها":"Three paths you can take"}</h2></div>
+  <div class="crp">${[[ar?"ادرس وتخصص":"Study and specialize",ar?"ادخل الجامعة أو برنامجًا متقدمًا في المجال بمعرض أعمال جاهز يميّزك.":"Go into university or an advanced program in the field with a portfolio that already sets you apart."],[ar?"تدرّب وتوظّف":"Intern and get hired",ar?"تقدّم لفرص التدريب والوظائف المبتدئة، واعرض مشاريعك المنشورة بدلًا من الكلام عنها.":"Apply for internships and junior roles, and show live projects instead of only describing your skills."],[ar?"اعمل حرًا أو أسّس مشروعك":"Freelance or found",ar?"قدّم خدمات صغيرة لعملاء حقيقيين، أو حوّل فكرتك إلى منتج أو وكالة.":"Offer small services to real clients, or turn your own idea into a product or an agency."]].map(([h,d],i)=>`<div class="crpi"><span>${i+1}</span><h3>${h}</h3><p>${d}</p></div>`).join("")}</div>
+  <p class="crnote">${ar?"الكورس يمنحك الأساس ومعرض أعمال حقيقيًا. الوصول إلى وظيفة يعتمد أيضًا على السن والدراسة والممارسة المستمرة.":"The course gives you the foundation and a real portfolio. Getting a job also depends on age, further study and continued practice."}</p>
+  <div class="ctas" style="margin-top:20px"><a class="btn b-blue" href="#${c.hash}">${ar?"شاهد خريطة الكورس":"See the course roadmap"} ${arw}</a><a class="btn b-line" href="#faq">${ar?"أسئلة أولياء الأمور":"Parents' FAQ"}</a></div></div></section>`;
+}
+function view(){const h=location.hash.slice(1);return h===C.claude.hash?"claude":h===C.cinema.hash?"cinema":h==="faq"?"faq":h==="careers"?"careers":"home"}
 let last="";
 function render(keep){
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- document.getElementById("langBtn").textContent=t("lang");document.getElementById("navCourses").textContent=t("courses");document.getElementById("navFaq").textContent=lang==="ar"?"الأسئلة الشائعة":"FAQ";document.getElementById("footTxt").textContent=t("foot");
+ document.getElementById("langBtn").textContent=t("lang");document.getElementById("navCourses").textContent=t("courses");document.getElementById("navFaq").textContent=lang==="ar"?"الأسئلة الشائعة":"FAQ";document.getElementById("navCar").textContent=lang==="ar"?"المستقبل المهني":"Careers";document.getElementById("footTxt").textContent=t("foot");
  const pm=location.hash.match(/^#pdf-(product-engineering|cinematography)-(en|ar)$/);
  if(pm){lang=pm[2];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.body.classList.add("pdfm");app.innerHTML=deck(pm[1]==="cinematography"?"cinema":"claude");return}
  const v=view();
- document.title=v==="home"?(lang==="ar"?"خريطة آي سكول للذكاء الاصطناعي":"iSchool AI Roadmap"):v==="faq"?(lang==="ar"?"أسئلة أولياء الأمور · آي سكول":"Parents' FAQ · iSchool"):L(C[v].name)+" · iSchool";
- const y=scrollY;app.innerHTML=v==="home"?home():v==="faq"?faq():course(v);quiz();if(v==="faq")fqFilter();
+ document.title=v==="home"?(lang==="ar"?"خريطة آي سكول للذكاء الاصطناعي":"iSchool AI Roadmap"):v==="faq"?(lang==="ar"?"أسئلة أولياء الأمور · آي سكول":"Parents' FAQ · iSchool"):v==="careers"?(lang==="ar"?"المستقبل المهني · آي سكول":"Careers · iSchool"):L(C[v].name)+" · iSchool";
+ const y=scrollY;app.innerHTML=v==="home"?home():v==="faq"?faq():v==="careers"?careers():course(v);quiz();if(v==="faq")fqFilter();
  if(keep)scrollTo(0,y);else if(v!==last)scrollTo(0,0);last=v;
 }
 function goSec(id){const run=()=>document.getElementById(id)?.scrollIntoView({behavior:"smooth"});if(view()!=="home"){history.pushState(null,"",location.pathname+location.search+"#home");render();setTimeout(run,60)}else run()}
@@ -704,6 +765,8 @@ document.addEventListener("click",e=>{
  const g=e.target.closest("[data-go]");if(g){goSec(g.dataset.go);return}
  if(e.target.closest("[data-home]")){location.hash="home";return}
  if(e.target.closest("[data-faq]")){location.hash="faq";return}
+ const cb=e.target.closest("[data-car]");if(cb){if(cb.dataset.car)crK=cb.dataset.car;location.hash="careers";return}
+ const cr=e.target.closest("[data-cr]");if(cr){crK=cr.dataset.cr;render(true);return}
  const fq=e.target.closest("[data-fq]");if(fq){fqCat=fq.dataset.fq;document.querySelectorAll("[data-fq]").forEach(b=>b.setAttribute("aria-selected",b===fq));fqFilter();return}
  const a=e.target.closest("[data-a]");if(a){picks[qi]=a.dataset.a;qi++;quiz();return}
  if(e.target.closest("[data-back]")){qi=Math.max(0,qi-1);quiz();return}
