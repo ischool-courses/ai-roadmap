@@ -365,6 +365,50 @@ body.pdfm{background:#fff}body.pdfm .top,body.pdfm .foot{display:none}
 .crm:hover .crmc{background:var(--orange)}
 @media(max-width:600px){.crtg{display:grid;width:100%;border-radius:22px}.crtg button{border-radius:18px}}
 @media(max-width:860px){.crsw{display:flex;flex-direction:column;align-items:stretch;gap:18px}.crtx{display:contents}.crtx h1{order:1}.crd{order:2;margin:0;min-height:0}.crstage{order:3;min-height:0}.crlist{order:4;margin:0}.crlv{order:5}.crpause{order:6;margin:0;justify-self:start}.crm.tall .crmf{height:min(420px,70vw)}.crlv{grid-template-columns:1fr}}
+.crdots{display:flex;gap:8px;margin-top:clamp(22px,3vw,36px)}
+.crdots button{border:0;background:none;padding:14px 0;min-width:44px;cursor:pointer}
+.crdots i{display:block;height:5px;width:34px;border-radius:5px;background:rgba(255,255,255,.35);position:relative;overflow:hidden;transition:width .4s cubic-bezier(.16,1,.3,1)}
+.crdots [aria-selected=true] i{width:64px;background:rgba(255,255,255,.35)}
+.crdots [aria-selected=true] i::after{content:"";position:absolute;inset:0;background:var(--yellow);transform-origin:left;animation:fill 6.5s linear both}
+[dir=rtl] .crdots [aria-selected=true] i::after{transform-origin:right}
+.crh:not(.auto) .crdots [aria-selected=true] i::after{animation:none}
+.crjobs .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(28px,5vw,72px);align-items:start}
+.crjh{position:sticky;top:96px}.crjh h2,.crfields h2,.crfree h2,.crafter h2{font-size:clamp(30px,4vw,46px);line-height:1.08;margin-bottom:12px}
+.crjh p,.crfields>.wrap>p,.frl,.crafter>.wrap>p{color:var(--mute);font-size:17px;max-width:48ch}
+.jl{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.jl li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;column-gap:18px;row-gap:4px;align-items:center;padding:20px 12px;border-bottom:1px solid var(--line);border-radius:4px;transition:background .25s}
+.jl img{grid-row:span 2;width:48px;height:48px;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.jl h3{font-size:clamp(19px,2vw,23px);font-weight:600}.jl p{grid-column:2;color:var(--mute);font-size:15.5px;line-height:1.5;max-width:60ch}
+.jlv{grid-row:1;grid-column:3;font-size:12.5px;font-weight:600;color:var(--blue);background:var(--chip);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.jl li:hover{background:var(--alt)}.jl li:hover img{transform:scale(1.1) rotate(-4deg)}
+@media(max-width:860px){.crjobs .wrap{grid-template-columns:1fr}.crjh{position:static}}
+@media(max-width:520px){.jl li{grid-template-columns:44px minmax(0,1fr)}.jl img{width:40px;height:40px}.jlv{grid-column:2;grid-row:auto;justify-self:start;margin-top:4px}}
+.crfields{background:var(--blue);color:#fff;padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.crfields>.wrap>p{color:#E2ECFF}
+.fw{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);border-top:2px solid rgba(255,255,255,.9)}
+.fw li{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;align-items:center;padding:22px 6px;border-bottom:1px solid rgba(255,255,255,.28);transition:background .25s,padding .3s cubic-bezier(.16,1,.3,1)}
+.fw img{grid-row:span 2;width:52px;height:52px;background:#fff;border-radius:16px;padding:9px;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.fw b{font-size:clamp(20px,2.2vw,27px);font-weight:600;line-height:1.2}
+.fw small{font-size:14px;font-weight:600;color:var(--yellow);margin-top:4px}
+.fw li:hover,.fw li:focus-visible{background:rgba(4,63,173,.45);padding-inline-start:16px}.fw li:hover img{transform:rotate(-6deg) scale(1.06)}
+.fw li:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
+@media(max-width:760px){.fw{grid-template-columns:1fr}}
+.fr2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.gl{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;counter-reset:g}
+.gl li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line);font-size:17px;font-weight:500;line-height:1.4}
+.gl span{flex:none;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;margin-top:-3px}
+.crfree .crage{position:sticky;top:96px}
+@media(max-width:860px){.fr2{grid-template-columns:1fr}.gl{grid-template-columns:1fr}.crfree .crage{position:static}}
+.crafter{background:var(--alt);padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin:36px 0 26px;position:relative}
+.pth{padding-top:26px;border-top:6px solid var(--blue);position:relative}
+.pth:nth-child(2){border-color:var(--sky)}.pth:nth-child(3){border-color:var(--orange)}
+.pth::before{content:"";position:absolute;top:-13px;inset-inline-start:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid currentColor;color:var(--blue)}
+.pth:nth-child(2)::before{color:var(--sky)}.pth:nth-child(3)::before{color:var(--orange)}
+.pth h3{font-size:clamp(21px,2.3vw,27px);margin-bottom:8px}.pth p{color:var(--mute);font-size:16px;line-height:1.55}
+.crafter .crnote{margin-bottom:22px}
+@media(max-width:760px){.paths{grid-template-columns:1fr;gap:32px}}
+
 .crmap h2,.crask h2,.crwall h2,.crend h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:10px}
 .crsub{color:var(--mute);font-size:17px;max-width:60ch;margin-bottom:28px}
 .mwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -808,6 +852,28 @@ cinema:{roles:[
  {f:{en:"Skincare startup",ar:"شركة عناية بالبشرة"},q:{en:"We want Instagram reels in Arabic and English.",ar:"عايزين ريلز لإنستجرام بالعربي والإنجليزي."},a:{en:"Bilingual UGC reels in 9:16, dubbed and captioned.",ar:"ريلز UGC بلغتين بمقاس 9:16، مدبلجة ومترجمة على الشاشة."},s:10,img:"ep1-poster.jpg"},
  {f:{en:"App launch",ar:"إطلاق تطبيق"},q:{en:"Can you show our new features in a short video?",ar:"ممكن توضح خصائصنا الجديدة في فيديو قصير؟"},a:{en:"A 20-second feature spotlight with animated screen callouts.",ar:"فيديو 20 ثانية يبرز الخصائص بإشارات متحركة على الشاشة."},s:17,img:"kova-poster.jpg"}]}
 };
+const CRO={
+claude:{roles:[
+["Teaching",{en:"AI product engineer",ar:"مهندس منتجات بالذكاء الاصطناعي"},{en:"Plans features, directs AI coding agents like Claude Code, then tests and ships the result. The core of the whole course.",ar:"يخطط الخصائص ويوجّه وكلاء البرمجة الذكية مثل Claude Code، ثم يختبر النتيجة ويطلقها. وهو جوهر الكورس كله."},"L1–L3"],
+["Project",{en:"Full-stack web developer (AI-assisted)",ar:"مطوّر ويب متكامل (بمساعدة الذكاء الاصطناعي)"},{en:"Builds websites and web apps end to end: frontend, database, APIs, sign-in and deployment.",ar:"يبني المواقع وتطبيقات الويب من البداية للنهاية: الواجهة وقاعدة البيانات والـAPI وتسجيل الدخول والنشر."},"L2"],
+["Written",{en:"Junior product manager",ar:"مدير منتج مبتدئ"},{en:"Turns a business problem into a PRD, user stories and an MVP scope, and decides what gets built first.",ar:"يحوّل مشكلة العمل إلى وثيقة منتج وقصص مستخدم ونطاق منتج أولي، ويقرر ما يُبنى أولًا."},"L1, L3"],
+["Checkmark",{en:"QA and test engineer",ar:"مهندس اختبار وجودة"},{en:"Finds bugs before users do, with acceptance, integration and end-to-end tests using tools like Playwright.",ar:"يكتشف الأخطاء قبل المستخدمين، باختبارات القبول والتكامل والاختبارات الشاملة بأدوات مثل Playwright."},"L1–L3"],
+["activities_on",{en:"AI automation and integration specialist",ar:"أخصائي أتمتة وتكامل بالذكاء الاصطناعي"},{en:"Connects tools through APIs, MCP and n8n so businesses save hours of manual work.",ar:"يربط الأدوات عبر الـAPI وMCP وn8n لتوفير ساعات من العمل اليدوي على الشركات."},"L3"],
+["Help_Desk",{en:"Web security and quality reviewer",ar:"مراجع أمان وجودة لمواقع الويب"},{en:"Audits AI-built apps for exposed keys, broken access control and data leaks, a growing need as more apps are built with AI.",ar:"يدقق التطبيقات المبنية بالذكاء الاصطناعي بحثًا عن المفاتيح المكشوفة وثغرات الصلاحيات وتسريب البيانات، وهي حاجة متزايدة مع انتشار البناء بالذكاء الاصطناعي."},"L1–L3"],
+["Achievments",{en:"Startup founder",ar:"مؤسس شركة ناشئة"},{en:"Takes an idea from problem to live product, then pitches it, exactly what Level 3 rehearses with the engineering jury.",ar:"ينقل الفكرة من المشكلة إلى منتج منشور ثم يعرضها، وهو بالضبط ما يتدرّب عليه الطالب في المستوى الثالث أمام لجنة التحكيم."},"L3"]],
+fields:[["Coin",{en:"E-commerce and online stores",ar:"التجارة الإلكترونية والمتاجر"},"ShopEase"],["Default_Avatar",{en:"Delivery apps and marketplaces",ar:"تطبيقات التوصيل والأسواق الإلكترونية"},"FoodDash"],["Schedule",{en:"Events and booking systems",ar:"الفعاليات وأنظمة الحجز"},"TechFest"],["lesson2",{en:"Tourism, culture and museums",ar:"السياحة والثقافة والمتاحف"},"Pharaoh's Hall"],["Diamond",{en:"Startups and SaaS products",ar:"الشركات الناشئة ومنتجات SaaS"},"L3"],["1_Module",{en:"EdTech and learning platforms",ar:"تكنولوجيا التعليم ومنصات التعلم"},""]],
+gigs:{en:["A website or landing page for a local business","Setting up a small online store","A booking or registration web app for an event, clinic or gym","Adding an AI assistant to an existing website","Automating a repetitive workflow with n8n","Testing and fixing an app someone built quickly with AI"],ar:["موقع أو صفحة هبوط لمشروع محلي","تجهيز متجر إلكتروني صغير","تطبيق ويب للحجز أو التسجيل لفعالية أو عيادة أو جيم","إضافة مساعد ذكي لموقع قائم","أتمتة مهمة متكررة باستخدام n8n","اختبار وإصلاح تطبيق بناه شخص بسرعة بالذكاء الاصطناعي"]}},
+cinema:{roles:[
+["Video_Upload_Icon",{en:"AI video creator and filmmaker",ar:"صانع أفلام وفيديو بالذكاء الاصطناعي"},{en:"Plans, generates and edits short films and ads with tools like Google Flow, ElevenLabs and CapCut.",ar:"يخطط ويولّد ويمنتج الأفلام القصيرة والإعلانات بأدوات مثل Google Flow وElevenLabs وCapCut."},"L1–L3"],
+["Presentation",{en:"Commercial and ad producer",ar:"منتج إعلانات"},{en:"Takes a client brief to a finished ad: script, storyboard, budget, production and delivery.",ar:"ينقل متطلبات العميل إلى إعلان مكتمل: السيناريو ولوحة القصة والميزانية والإنتاج والتسليم."},"L1, L3"],
+["lessons_on",{en:"Motion designer",ar:"مصمم موشن جرافيك"},{en:"Creates animated logos, product UI overlays, kinetic text and branded end cards, including with code in Remotion.",ar:"يصمم الشعارات المتحركة وطبقات واجهة المنتج والنصوص المتحركة وبطاقات النهاية، ومنها بالكود عبر Remotion."},"L2, L3"],
+["Feedback",{en:"Video editor and sound designer",ar:"مونتير ومصمم صوت"},{en:"Cuts, paces and mixes video with voice, music, foley and sound effects.",ar:"يقطّع الفيديو ويضبط إيقاعه ويمزج الصوت والموسيقى والمؤثرات."},"L1, L2"],
+["Community",{en:"Social media and UGC content creator",ar:"صانع محتوى للسوشيال ميديا وUGC"},{en:"Makes vertical reels, UGC-style ads and A/B hook variations for brands' social channels.",ar:"يصنع ريلز عمودية وإعلانات بأسلوب UGC وبدايات بديلة لقنوات العلامات التجارية على السوشيال ميديا."},"L2, L3"],
+["Participants",{en:"Localization and dubbing producer",ar:"منتج دبلجة وتوطين"},{en:"Adapts ads between Arabic and English with AI dubbing and lip-sync.",ar:"يكيّف الإعلانات بين العربية والإنجليزية بالدبلجة الذكية ومزامنة الشفاه."},"L2"],
+["Achievments",{en:"Creative director and agency founder",ar:"مدير إبداعي ومؤسس وكالة"},{en:"Leads campaigns, prices projects and pitches clients, as rehearsed in the Level 3 agency capstone.",ar:"يقود الحملات ويسعّر المشاريع ويعرض على العملاء، كما يتدرّب الطالب في مشروع الوكالة بالمستوى الثالث."},"L3"]],
+fields:[["Coin",{en:"Brands and e-commerce",ar:"العلامات التجارية والتجارة الإلكترونية"},"PULSE · KOVA"],["Achievments",{en:"Sports clubs and entertainment",ar:"الأندية الرياضية والترفيه"},"Al Ahly"],["Presentation",{en:"Advertising and creative agencies",ar:"وكالات الإعلان والإبداع"},"L3"],["Community",{en:"Social media marketing",ar:"التسويق عبر السوشيال ميديا"},""],["Diamond",{en:"Startups and app launches",ar:"الشركات الناشئة وإطلاق التطبيقات"},""],["1_Module",{en:"Education and online content",ar:"التعليم والمحتوى الرقمي"},""]],
+gigs:{en:["A 15–30 second product ad for a small brand","Vertical reels and UGC-style ads for social media","Animated logo intros and branded end cards","Arabic/English voiceover or dubbing","A promo trailer for a team, school event or club","Product feature videos for an app launch"],ar:["إعلان منتج من 15 إلى 30 ثانية لعلامة صغيرة","ريلز عمودية وإعلانات بأسلوب UGC للسوشيال ميديا","مقدمات شعار متحركة وبطاقات نهاية بهوية العلامة","تعليق صوتي أو دبلجة بالعربية والإنجليزية","تريلر ترويجي لفريق أو فعالية مدرسية أو نادٍ","فيديوهات خصائص منتج لإطلاق تطبيق"]}}
+};
 let crK="claude",crI=0,crAsk=0,crAuto=true,crTimer=null;
 const sTitle=(k,n)=>L(C[k].levels[Math.floor((n-1)/8)].s[(n-1)%8][0]);
 function crMedia(m,cap){const [src,kind,link,poster]=m;const isV=src.endsWith(".mp4");
@@ -822,17 +888,10 @@ function careers(){
  return `<section class="crh"><div class="wrap">
   <div class="crtg" role="tablist" aria-label="${ar?"اختر الكورس":"Choose a course"}">${["claude","cinema"].map(k=>`<button role="tab" data-cr="${k}" aria-selected="${k===crK}">${L(C[k].name)}</button>`).join("")}</div>
   <div class="crsw"><div class="crtx">
-   <h1><span class="crpre">${ar?"بعد ثلاث سنوات، يمكن أن يصبح طفلك":"Three years from now, your child could be"}</span><span class="crrole" id="crRole" aria-live="polite"><span>${L(role.n)}</span></span></h1>
+   <h1><span class="crpre">${ar?"مهارات هذا الكورس تقود إلى أدوار مثل":"Skills from this course lead to roles like"}</span><span class="crrole" id="crRole" aria-live="polite"><span>${L(role.n)}</span></span></h1>
    <p class="crd" id="crDesc">${L(role.d)}</p>
-   <div class="crlist" role="tablist" aria-label="${ar?"اختر دورًا":"Choose a role"}">${R.roles.map((r,i)=>`<button role="tab" data-ri="${i}" aria-selected="${i===crI}">${L(r.n)}</button>`).join("")}</div>
-   <ol class="crlv" id="crLv">${role.lv.map((n,i)=>`<li style="--i:${i}"><span>${t("level")} ${i+1}</span><b>${ar?"الحصة":"Session"} ${n}</b>${sTitle(crK,n)}</li>`).join("")}</ol>
-   <button class="crpause" id="crPause" aria-pressed="false">${ar?"إيقاف التبديل التلقائي":"Pause auto-play"}</button>
-  </div><div class="crstage" id="crStage">${crMedia(role.m,role.c)}</div></div></div></section>
-
- <section class="band crmap"><div class="wrap"><h2>${ar?"الطريق من أول حصة إلى الوظيفة":"The route from session 1 to the job"}</h2>
-  <p class="crsub">${ar?"كل محطة حصة. اختر دورًا لترى الحصص التي تبني مهاراته تضيء على الخط.":"Every stop is a session. Pick a role and watch the sessions that build it light up along the line."}</p>
-  <div class="mwrap"><div class="mmap" id="crMap">${lines}</div>
-  <aside class="mread"><span class="mrt" id="crMapRole">${L(role.n)}</span><ul id="crMapList"></ul></aside></div></div></section>
+    </div><div class="crstage" id="crStage">${crMedia(role.m,role.c)}</div></div>
+  <div class="crdots" role="tablist" aria-label="${ar?"اختر دورًا":"Choose a role"}">${R.roles.map((r,i)=>`<button role="tab" data-ri="${i}" aria-selected="${i===crI}" aria-label="${L(r.n)}"><i></i></button>`).join("")}</div></div></section>
 
  <section class="crwall"><div class="wrap"><h2>${ar?"هذا معرض أعمال. يبنيه طفلك في 24 حصة.":"This is a portfolio. Your child builds one in 24 sessions."}</h2>
   <p>${ar?"أعمال حقيقية من الكورسين. اضغط على أي عمل لتجربته أو مشاهدته.":"Real work from both courses. Tap any piece to try it or watch it."}</p></div>
@@ -843,15 +902,20 @@ function careers(){
   <div class="aw"><div class="alist" role="tablist">${R.asks.map((a,i)=>`<button role="tab" data-ask="${i}" aria-selected="${i===crAsk}"><b>${L(a.f)}</b><span>${L(a.q)}</span></button>`).join("")}</div>
   <div class="athread" id="crThread" aria-live="polite"></div></div></div></section>
 
- <section class="band alt crend"><div class="wrap cre"><div><h2>${ar?"بعد الكورس":"After the course"}</h2>
-  <p><b>${ar?"ادرس وتخصص:":"Study and specialize:"}</b> ${ar?"ادخل الجامعة أو برنامجًا متقدمًا بمعرض أعمال جاهز يميّزك.":"go into university or an advanced program with a portfolio that already sets you apart."}</p>
-  <p><b>${ar?"تدرّب وتوظّف:":"Intern and get hired:"}</b> ${ar?"اعرض مشاريعك المنشورة بدلًا من الكلام عنها.":"show live projects instead of only describing your skills."}</p>
-  <p><b>${ar?"اعمل حرًا أو أسّس مشروعك:":"Freelance or found:"}</b> ${ar?"قدّم خدمات صغيرة لعملاء حقيقيين أو حوّل فكرتك إلى منتج أو وكالة.":"offer small services to real clients, or turn an idea into a product or an agency."}</p>
-  <p class="crnote">${ar?"الكورس يمنح الأساس ومعرض أعمال حقيقيًا. الوصول إلى وظيفة يعتمد أيضًا على السن والدراسة والممارسة المستمرة.":"The course gives the foundation and a real portfolio. Getting a job also depends on age, further study and continued practice."}</p>
-  <a class="btn b-blue" href="#${c.hash}">${ar?"شاهد خريطة الكورس كاملة":"See the full course roadmap"} ${arw}</a></div>
+ ${(()=>{const O=CRO[crK];return `
+ <section class="band crjobs"><div class="wrap"><div class="crjh"><h2>${ar?"الأدوار والوظائف":"Jobs and roles"}</h2><p>${ar?"أدوار تستخدم ما يتعلمه الطالب مباشرة. يوضح الوسم المستوى الذي يبني مهارات كل دور.":"Roles that use what students learn, directly. The tag shows which level builds the skills for each one."}</p></div>
+  <ul class="jl">${O.roles.map(([ic,n,d,lv])=>`<li><img src="assets/${ic}.svg" alt=""><h3>${L(n)}</h3><p>${L(d)}</p><span class="jlv">${ar?"المستوى "+lv.replace(/L/g,"").replace(", "," و"):lv.replace(/L/g,"Level ").replace("–Level ","–")}</span></li>`).join("")}</ul></div></section>
+ <section class="crfields"><div class="wrap"><h2>${ar?"مجالات العمل":"Business fields"}</h2><p>${ar?"قطاعات تحتاج هذه المهارات، ومشاريع الكورس نفسها مأخوذة منها.":"Industries that need these skills. The course's own projects come from them."}</p>
+  <ul class="fw">${O.fields.map(([ic,n,ex])=>`<li tabindex="0"><img src="assets/${ic}.svg" alt=""><b>${L(n)}</b>${ex?`<small>${ar?"في الكورس: ":"In the course: "}${ex.replace(/L3/,ar?"المستوى 3":"Level 3")}</small>`:""}</li>`).join("")}</ul></div></section>
+ <section class="band crfree"><div class="wrap fr2"><div><h2>${ar?"العمل الحر":"Freelancing"}</h2><p class="frl">${ar?"أول مشاريع مدفوعة يمكن للطالب تقديمها بمعرض أعماله بعد الكورس.":"First paid projects a student could offer with their portfolio after the course."}</p>
+  <ol class="gl">${O.gigs[lang].map(g=>`<li><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>${g}</li>`).join("")}</ol></div>
   <aside class="crage"><h3>${ar?"العمل الحر قبل سن 18":"Freelancing under 18"}</h3>
    <p>${ar?"معظم منصات العمل الحر تشترط 18 سنة على الأقل، ومنها Upwork ومستقل. أما Fiverr فيسمح لمن هم بين 13 و17 سنة فقط من خلال حساب يملكه ويديره أحد الوالدين أو ولي الأمر.":"Most freelance platforms require you to be at least 18, including Upwork and Mostaql. Fiverr allows ages 13 to 17 only through an account owned and managed by a parent or guardian."}</p>
-   <p>${ar?"قبل 18: ابنِ معرض أعمالك وجرّب مشاريع حقيقية لعائلتك أو مدرستك أو مشروع محلي بمشاركة ولي أمرك، وتحقق دائمًا من شروط أي منصة.":"Before 18: build the portfolio and try real projects for family, school or a local business with a parent involved, and always check a platform's current terms."}</p></aside></div></section>`;
+   <p>${ar?"قبل 18: ابنِ معرض أعمالك وجرّب مشاريع حقيقية لعائلتك أو مدرستك أو مشروع محلي بمشاركة ولي أمرك، وتحقق دائمًا من شروط أي منصة.":"Before 18: build the portfolio and try real projects for family, school or a local business with a parent involved, and always check a platform's current terms."}</p></aside></div></section>
+ <section class="crafter"><div class="wrap"><h2>${ar?"بعد الكورس":"After the course"}</h2><p>${ar?"معرض الأعمال نفسه يفتح ثلاثة طرق.":"The same portfolio opens three paths."}</p>
+  <div class="paths">${[[ar?"ادرس وتخصص":"Study and specialize",ar?"ادخل الجامعة أو برنامجًا متقدمًا بمعرض أعمال جاهز يميّزك.":"Go into university or an advanced program with a portfolio that already sets you apart."],[ar?"تدرّب وتوظّف":"Intern and get hired",ar?"تقدّم لفرص التدريب والوظائف المبتدئة واعرض مشاريعك المنشورة.":"Apply for internships and junior roles, and show live projects instead of describing them."],[ar?"اعمل حرًا أو أسّس مشروعك":"Freelance or found",ar?"قدّم خدمات صغيرة لعملاء حقيقيين أو حوّل فكرتك إلى منتج أو وكالة.":"Offer small services to real clients, or turn an idea into a product or an agency."]].map(([h,d])=>`<div class="pth"><h3>${h}</h3><p>${d}</p></div>`).join("")}</div>
+  <p class="crnote">${ar?"الكورس يمنح الأساس ومعرض أعمال حقيقيًا. الوصول إلى وظيفة يعتمد أيضًا على السن والدراسة والممارسة المستمرة.":"The course gives the foundation and a real portfolio. Getting a job also depends on age, further study and continued practice."}</p>
+  <a class="btn b-orange" href="#${c.hash}">${ar?"شاهد خريطة الكورس كاملة":"See the full course roadmap"} ${arw}</a></div></section>`})()}`;
 }
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
 function crSetRole(i,user){
@@ -859,10 +923,8 @@ function crSetRole(i,user){
  document.querySelectorAll("[data-ri]").forEach(b=>b.setAttribute("aria-selected",+b.dataset.ri===i));
  const rl=document.getElementById("crRole");if(!rl)return;
  rl.innerHTML=`<span>${L(role.n)}</span>`;document.getElementById("crDesc").textContent=L(role.d);
- document.getElementById("crLv").innerHTML=role.lv.map((n,j)=>`<li style="--i:${j}"><span>${t("level")} ${j+1}</span><b>${lang==="ar"?"الحصة":"Session"} ${n}</b>${sTitle(crK,n)}</li>`).join("");
- const st=document.getElementById("crStage"),old=st.firstElementChild;st.insertAdjacentHTML("beforeend",crMedia(role.m,role.c));const nw=st.lastElementChild;
+  const st=document.getElementById("crStage"),old=st.firstElementChild;st.insertAdjacentHTML("beforeend",crMedia(role.m,role.c));const nw=st.lastElementChild;
  if(old&&old!==nw){old.classList.add("out");setTimeout(()=>old.remove(),RM.matches?0:450)}
- crRoute();
 }
 function crRoute(){const R=CR2[crK],role=R.roles[crI],on=new Set(role.r);
  document.getElementById("crMapRole").textContent=L(role.n);
@@ -874,10 +936,10 @@ function crAskShow(i){const a=CR2[crK].asks[i];crAsk=i;const ar=lang==="ar";
  th.innerHTML=`<div class="bub in"><small>${L(a.f)}</small>${L(a.q)}</div><div class="bub typing" aria-hidden="true"><i></i><i></i><i></i></div>`;
  setTimeout(()=>{if(crAsk!==i||!document.getElementById("crThread"))return;th.querySelector(".typing")?.remove();
   th.insertAdjacentHTML("beforeend",`<div class="bub outb"><small>${ar?"طالب آي سكول":"iSchool student"}</small>${L(a.a)}</div><div class="deliv"><img src="assets/${a.img}" alt=""><div><span>${ar?"تتعلمها في":"Taught in"}</span><b>${ar?"الحصة":"Session"} ${a.s} · ${sTitle(crK,a.s)}</b></div></div>`)},RM.matches?0:900)}
-function crStop(){crAuto=false;clearInterval(crTimer);const p=document.getElementById("crPause");if(p){p.setAttribute("aria-pressed","true");p.textContent=lang==="ar"?"تشغيل التبديل التلقائي":"Resume auto-play"}}
-function crStart(){clearInterval(crTimer);if(!crAuto||RM.matches)return;crTimer=setInterval(()=>{const h=document.querySelector(".crh");if(!h||document.hidden)return;const r=h.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;crSetRole((crI+1)%CR2[crK].roles.length)},6500)}
+function crStop(){crAuto=false;clearInterval(crTimer);document.querySelector(".crh")?.classList.remove("auto");const p=document.getElementById("crPause");if(p){p.setAttribute("aria-pressed","true");p.textContent=lang==="ar"?"تشغيل التبديل التلقائي":"Resume auto-play"}}
+function crStart(){clearInterval(crTimer);if(!crAuto||RM.matches)return;document.querySelector(".crh")?.classList.add("auto");crTimer=setInterval(()=>{const h=document.querySelector(".crh");if(!h||document.hidden)return;const r=h.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;crSetRole((crI+1)%CR2[crK].roles.length)},6500)}
 let crIO=null;
-function crInit(){crRoute();crAskShow(crAsk);crStart();
+function crInit(){crAskShow(crAsk);crStart();
  crIO?.disconnect();crIO=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle("run",e.isIntersecting&&!RM.matches);e.target.querySelectorAll("video").forEach(v=>{if(e.isIntersecting&&!RM.matches)v.play().catch(()=>{});else v.pause()})}),{rootMargin:"80px"});
  document.querySelectorAll(".wrow").forEach(r=>crIO.observe(r))}
 function view(){const h=location.hash.slice(1);return h===C.claude.hash?"claude":h===C.cinema.hash?"cinema":h==="faq"?"faq":h==="careers"?"careers":"home"}
