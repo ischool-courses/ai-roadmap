@@ -365,6 +365,21 @@ body.pdfm{background:#fff}body.pdfm .top,body.pdfm .foot{display:none}
 .crm:hover .crmc{background:var(--orange)}
 @media(max-width:600px){.crtg{display:grid;width:100%;border-radius:22px}.crtg button{border-radius:18px}}
 @media(max-width:860px){.crsw{display:flex;flex-direction:column;align-items:stretch;gap:18px}.crtx{display:contents}.crtx h1{order:1}.crd{order:2;margin:0;min-height:0}.crstage{order:3;min-height:0}.crlist{order:4;margin:0}.crlv{order:5}.crpause{order:6;margin:0;justify-self:start}.crm.tall .crmf{height:min(420px,70vw)}.crlv{grid-template-columns:1fr}}
+/* scroll-pinned hero: one scroll step per role */
+.crh{padding:0;height:calc(100svh + (var(--n) - 1) * 75svh);overflow:visible;position:relative}
+.crpin{position:sticky;top:var(--hh,68px);height:calc(100svh - var(--hh,68px));display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,3vw,40px) max(5vw,16px);overflow:hidden}
+.crpin>.wrap{width:100%}
+.crdots{align-items:center}
+.crdots [aria-selected=true] i::after,.crh:not(.auto) .crdots [aria-selected=true] i::after{animation:none}
+.crdots i::after{content:"";position:absolute;inset:0;background:var(--yellow);transform-origin:left;transform:scaleX(var(--p,0))}
+[dir=rtl] .crdots i::after{transform-origin:right}
+.crcount{direction:ltr;unicode-bidi:isolate;margin-inline-start:10px;font-size:13px;font-weight:600;color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}
+.crhint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:rgba(255,255,255,.85);transition:opacity .3s;white-space:nowrap}
+.crhint svg{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(4px)}}
+.crh.moved .crhint{opacity:0}
+@media(max-width:860px){.crpin{justify-content:flex-start;padding-top:16px}.crm .crmf{max-height:34svh}.crm.web .crmf{width:auto;max-width:100%}.crm.web .crmf img{max-height:calc(34svh - 24px);width:auto;max-width:100%}.crm.film .crmf{width:min(100%,calc(34svh*16/9))}.crm.tall .crmf{height:34svh}.crtx h1{font-size:clamp(28px,8vw,40px)}.crpre{font-size:16px}.crd{font-size:15.5px}.crtg{margin-bottom:14px}.crtg button{min-height:38px;font-size:13px;padding:6px 12px}.crdots{margin-top:10px}.crhint{bottom:10px}}
+@media(prefers-reduced-motion:reduce){.crhint svg{animation:none}}
 .crdots{display:flex;gap:8px;margin-top:clamp(22px,3vw,36px)}
 .crdots button{border:0;background:none;padding:14px 0;min-width:44px;cursor:pointer}
 .crdots i{display:block;height:5px;width:34px;border-radius:5px;background:rgba(255,255,255,.35);position:relative;overflow:hidden;transition:width .4s cubic-bezier(.16,1,.3,1)}
@@ -929,13 +944,14 @@ function careers(){
  const wall=[...CR2.claude.roles.map(r=>[r.m,r.c]),...CR2.cinema.roles.map(r=>[r.m,r.c])].filter((x,i,a)=>a.findIndex(y=>y[0][0]===x[0][0])===i);
  const tile=([m,cp])=>{const [src,kind,link,poster]=m;const v=src.endsWith(".mp4");return `<a class="wt ${kind}" href="${link}" target="_blank" rel="noopener" tabindex="-1">${v?`<video src="assets/${src}" poster="assets/${poster}" muted loop playsinline preload="none"></video>`:`<img src="assets/${src}" alt="" loading="lazy">`}<span>${L(cp)}</span></a>`};
  const half=Math.ceil(wall.length/2),rowA=wall.slice(0,half),rowB=wall.slice(half);
- return `<section class="crh"><div class="wrap">
+ return `<section class="crh" style="--n:${R.roles.length}"><div class="crpin"><div class="wrap">
   <div class="crtg" role="tablist" aria-label="${ar?"اختر الكورس":"Choose a course"}">${["claude","cinema"].map(k=>`<button role="tab" data-cr="${k}" aria-selected="${k===crK}">${L(C[k].name)}</button>`).join("")}</div>
   <div class="crsw"><div class="crtx">
    <h1><span class="crpre">${ar?"مهارات هذا الكورس تقود إلى أدوار مثل":"Skills from this course lead to roles like"}</span><span class="crrole" id="crRole" aria-live="polite"><span>${L(role.n)}</span></span></h1>
    <p class="crd" id="crDesc">${L(role.d)}</p>
     </div><div class="crstage" id="crStage">${crMedia(role.m,role.c)}</div></div>
-  <div class="crdots" role="tablist" aria-label="${ar?"اختر دورًا":"Choose a role"}">${R.roles.map((r,i)=>`<button role="tab" data-ri="${i}" aria-selected="${i===crI}" aria-label="${L(r.n)}"><i></i></button>`).join("")}</div></div></section>
+  <div class="crdots" role="tablist" aria-label="${ar?"اختر دورًا":"Choose a role"}">${R.roles.map((r,i)=>`<button role="tab" data-ri="${i}" aria-selected="${i===crI}" aria-label="${L(r.n)}"><i></i></button>`).join("")}<span class="crcount" id="crCount">${crI+1} / ${R.roles.length}</span></div>
+  <span class="crhint" aria-hidden="true">${ar?"مرّر لأسفل لرؤية باقي الأدوار":"Scroll to see more roles"}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></div></div></section>
 
  <section class="crwall"><div class="wrap"><h2>${ar?"هذا معرض أعمال. يبنيه طفلك في 24 حصة.":"This is a portfolio. Your child builds one in 24 sessions."}</h2>
   <p>${ar?"أعمال حقيقية من الكورسين. اضغط على أي عمل لتجربته أو مشاهدته.":"Real work from both courses. Tap any piece to try it or watch it."}</p></div>
@@ -984,9 +1000,17 @@ function crAskShow(i){const a=CR2[crK].asks[i];crAsk=i;const ar=lang==="ar";
  setTimeout(()=>{if(crAsk!==i||!document.getElementById("crThread"))return;th.querySelector(".typing")?.remove();
   th.insertAdjacentHTML("beforeend",`<div class="bub outb"><small>${ar?"طالب آي سكول":"iSchool student"}</small>${L(a.a)}</div><div class="deliv"><img src="assets/${a.img}" alt=""><div><span>${ar?"تتعلمها في":"Taught in"}</span><b>${ar?"الحصة":"Session"} ${a.s} · ${sTitle(crK,a.s)}</b></div></div>`)},RM.matches?0:900)}
 function crStop(){crAuto=false;clearInterval(crTimer);document.querySelector(".crh")?.classList.remove("auto");const p=document.getElementById("crPause");if(p){p.setAttribute("aria-pressed","true");p.textContent=lang==="ar"?"تشغيل التبديل التلقائي":"Resume auto-play"}}
-function crStart(){clearInterval(crTimer);if(!crAuto||RM.matches)return;document.querySelector(".crh")?.classList.add("auto");crTimer=setInterval(()=>{const h=document.querySelector(".crh");if(!h||document.hidden)return;const r=h.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;crSetRole((crI+1)%CR2[crK].roles.length)},6500)}
-let crIO=null;
-function crInit(){crAskShow(crAsk);crStart();
+function crStart(){return;document.querySelector(".crh")?.classList.add("auto");crTimer=setInterval(()=>{const h=document.querySelector(".crh");if(!h||document.hidden)return;const r=h.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;crSetRole((crI+1)%CR2[crK].roles.length)},6500)}
+let crIO=null,crRaf=0;
+function crScroll(){const h=document.querySelector(".crh");if(!h)return;const tp=document.querySelector(".top");if(tp)document.documentElement.style.setProperty("--hh",tp.offsetHeight+"px");const n=CR2[crK].roles.length,r=h.getBoundingClientRect(),span=h.offsetHeight-innerHeight;
+ const p=Math.min(1,Math.max(0,-r.top/Math.max(1,span)));const i=Math.min(n-1,Math.floor(p*n*0.999));
+ h.classList.toggle("moved",p>0.02);if(i!==crI)crSetRole(i);
+ const c=document.getElementById("crCount");if(c)c.textContent=(crI+1)+" / "+n;
+ document.querySelectorAll(".crdots [data-ri]").forEach(b=>b.style.setProperty("--p",Math.min(1,Math.max(0,p*n-+b.dataset.ri))))}
+addEventListener("scroll",()=>{if(crRaf)return;crRaf=requestAnimationFrame(()=>{crRaf=0;crScroll()})},{passive:true});
+addEventListener("resize",()=>crScroll());
+function crGo(i){const h=document.querySelector(".crh");if(!h)return;const n=CR2[crK].roles.length,span=h.offsetHeight-innerHeight;scrollTo({top:h.getBoundingClientRect().top+scrollY+span*(i+0.5)/n,behavior:RM.matches?"auto":"smooth"})}
+function crInit(){crAskShow(crAsk);crScroll();
  crIO?.disconnect();crIO=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle("run",e.isIntersecting&&!RM.matches);e.target.querySelectorAll("video").forEach(v=>{if(e.isIntersecting&&!RM.matches)v.play().catch(()=>{});else v.pause()})}),{rootMargin:"80px"});
  document.querySelectorAll(".wrow").forEach(r=>crIO.observe(r))}
 function view(){const h=location.hash.slice(1);return h===C.claude.hash?"claude":h===C.cinema.hash?"cinema":h==="faq"?"faq":h==="careers"?"careers":"home"}
@@ -1008,8 +1032,8 @@ document.addEventListener("click",e=>{
  if(e.target.closest("[data-home]")){location.hash="home";return}
  if(e.target.closest("[data-faq]")){location.hash="faq";return}
  const cb=e.target.closest("[data-car]");if(cb){if(cb.dataset.car){crK=cb.dataset.car;crI=0;crAsk=0}location.hash="careers";return}
- const cr=e.target.closest("[data-cr]");if(cr){crK=cr.dataset.cr;crI=0;crAsk=0;render(true);return}
- const ri=e.target.closest("[data-ri]");if(ri){crSetRole(+ri.dataset.ri,true);return}
+ const cr=e.target.closest("[data-cr]");if(cr){crK=cr.dataset.cr;crI=0;crAsk=0;render(true);const h=document.querySelector(".crh");if(h&&h.getBoundingClientRect().top<0)scrollTo({top:h.offsetTop,behavior:"auto"});crScroll();return}
+ const ri=e.target.closest("[data-ri]");if(ri){crGo(+ri.dataset.ri);return}
  const ak=e.target.closest("[data-ask]");if(ak){crAskShow(+ak.dataset.ask);return}
  if(e.target.closest("#crPause")){if(crAuto)crStop();else{crAuto=true;const p=document.getElementById("crPause");p.setAttribute("aria-pressed","false");p.textContent=lang==="ar"?"إيقاف التبديل التلقائي":"Pause auto-play";crStart()}return}
  const sn=e.target.closest("[data-stn]");if(sn){document.getElementById("crMapRole").textContent=(lang==="ar"?"الحصة ":"Session ")+sn.dataset.stn+" · "+sTitle(crK,+sn.dataset.stn);return}
