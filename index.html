@@ -989,8 +989,7 @@ function crSetRole(i,user){
  document.querySelectorAll("[data-ri]").forEach(b=>b.setAttribute("aria-selected",+b.dataset.ri===i));
  const rl=document.getElementById("crRole");if(!rl)return;
  rl.innerHTML=`<span>${L(role.n)}</span>`;document.getElementById("crDesc").textContent=L(role.d);
-  const st=document.getElementById("crStage"),old=st.firstElementChild;st.insertAdjacentHTML("beforeend",crMedia(role.m,role.c));const nw=st.lastElementChild;
- if(old&&old!==nw){old.classList.add("out");setTimeout(()=>old.remove(),RM.matches?0:450)}
+  const st=document.getElementById("crStage");st.innerHTML=crMedia(role.m,role.c);
 }
 function crRoute(){const R=CR2[crK],role=R.roles[crI],on=new Set(role.r);
  document.getElementById("crMapRole").textContent=L(role.n);
